@@ -176,6 +176,20 @@ footer a{color:inherit}
 .card .names td{font-size:13px}
 .card .pn{padding:10px 18px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid #eee}
 
+/* 3D prikaz atoma */
+.card .act3{padding:12px 18px 4px;border-top:1px solid #eee}
+.btn3d{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn3d:hover{background:#f4f4f6}
+.card3d{background:#fff;border-radius:16px;width:min(640px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);padding-bottom:12px}
+.card3d .c3hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.card3d .c3hd b{font-size:18px}
+.card3d .x{border:0;background:#f0f0f4;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.card3d .c3vw{width:100%;height:min(60vh,440px);position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fbfbfd,#e6e6ec)}
+.card3d .c3vw canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.card3d .c3vw canvas:active{cursor:grabbing}
+.card3d .c3vw .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--muted)}
+.card3d .c3hint{margin:0;padding:10px 18px 0;font-size:12px;color:var(--muted)}
+
 @media print{
   @page{size:A4 landscape;margin:7mm}
   html,body{background:#fff}
@@ -233,6 +247,11 @@ footer a{color:inherit}
 </section>
 <footer>Besplatno i otvorenog koda · <a href="https://github.com/malibeg/periodni-sistem-elemenata">Izvorni kod na GitHubu</a> · MIT licenca</footer>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<div class="ov" id="ov3d" role="dialog" aria-modal="true" style="z-index:60"><div class="card3d">
+  <div class="c3hd"><b id="c3title"></b><button class="x" id="c3close" aria-label="×">×</button></div>
+  <div class="c3vw" id="c3view"></div>
+  <p class="c3hint" id="c3hint"></p>
+</div></div>
 
 <script>
 /* ---------- PODACI ----------
@@ -565,10 +584,18 @@ function openEl(z){
       <tr><th>${r.st}</th><td>${state}</td></tr>
       <tr class="names"><th>${r.nm}</th><td>${others}</td></tr>
     </table>
+    <div class="act3"><button class="btn3d" onclick="open3D(${z})">${B3D[lang]||B3D.en}</button></div>
     ${pred?`<div class="pn">${t.pred}</div>`:''}`;
   document.getElementById('ov').classList.add('show');
 }
 function closeEl(){ document.getElementById('ov').classList.remove('show'); }
+
+/* 3D prikaz: podatke šalje u modul ispod (window.show3D) */
+const B3D = {bs:'3D prikaz', hr:'3D prikaz', sr:'3D prikaz', sc:'3D приказ', en:'3D view'};
+function open3D(z){
+  const e = EL[z-1];
+  if (window.show3D) window.show3D({z, sym:e.s, name:NAMES[lang][z-1], m:e.m, shells:config(z).shells, lang});
+}
 
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-l]');
@@ -716,6 +743,203 @@ dlBtn.addEventListener('click', async () => {
 });
 
 render();
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+/* 3D Bohrov model atoma (Three.js) — popup se otvara iz kartice elementa */
+import * as THREE from 'three';
+
+const TXT = {
+  bs:{close:'Zatvori', hint:'Prevuci mišem za rotaciju · točkić za zoom. Model je ilustrativan (Bohrov model), nije u razmjeri.', nogl:'WebGL nije dostupan u ovom pregledniku.'},
+  hr:{close:'Zatvori', hint:'Povuci mišem za rotaciju · kotačić za zoom. Model je ilustrativan (Bohrov model), nije u mjerilu.', nogl:'WebGL nije dostupan u ovom pregledniku.'},
+  sr:{close:'Zatvori', hint:'Prevuci mišem za rotaciju · točkić za zum. Model je ilustrativan (Borov model), nije u razmeri.', nogl:'WebGL nije dostupan u ovom pregledniku.'},
+  sc:{close:'Затвори', hint:'Превуци мишем за ротацију · точкић за зум. Модел је илустративан (Боров модел), није у размери.', nogl:'WebGL није доступан у овом прегледачу.'},
+  en:{close:'Close', hint:'Drag to rotate · scroll to zoom. Illustrative Bohr model, not to scale.', nogl:'WebGL is not available in this browser.'}
+};
+const SHELL_COL = [0x3b82f6, 0x10b981, 0xf59e0b, 0xa855f7, 0xec4899, 0x14b8a6, 0xf43f5e];
+
+const ov = document.getElementById('ov3d');
+const view = document.getElementById('c3view');
+let cur = null;   // aktivna scena: {renderer, scene, raf, onResize}
+
+function close3D(){
+  if (cur){
+    cancelAnimationFrame(cur.raf);
+    window.removeEventListener('resize', cur.onResize);
+    cur.renderer.dispose();
+    cur.renderer.forceContextLoss();
+    cur.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    cur = null;
+  }
+  view.innerHTML = '';
+  ov.classList.remove('show');
+}
+
+window.show3D = function(d){
+  close3D();
+  const tx = TXT[d.lang] || TXT.en;
+  document.getElementById('c3title').textContent = `${d.name} (${d.sym}) · Z = ${d.z}`;
+  document.getElementById('c3hint').textContent = tx.hint;
+  document.getElementById('c3close').setAttribute('aria-label', tx.close);
+  ov.classList.add('show');
+
+  // maseni broj: iz podatka o masi (npr. "1.008" ili "[209]"), inače 2Z
+  let A = parseFloat(String(d.m ?? '').replace(/[\[\]]/g, '').replace(',', '.'));
+  if (!isFinite(A) || A < d.z) A = 2 * d.z;
+  A = Math.round(A);
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  } catch (err) {
+    const m = document.createElement('div');
+    m.className = 'msg'; m.textContent = tx.nogl;
+    view.appendChild(m);
+    return;
+  }
+  const scene = new THREE.Scene();
+  const model = new THREE.Group();
+  scene.add(model);
+
+  // jezgro: protoni (crveni) i neutroni (sivi) raspoređeni po sferi
+  // gusto pakovanje (FCC rešetka, kao naslagane narandže): uzmi A tačaka najbližih
+  // centru → nukleoni se dodiruju i zajedno čine punu kuglu
+  const NUC_R = 0.14;
+  const STEP = NUC_R * 1.8;                       // razmak centara < prečnik → bez praznina
+  const k = Math.ceil(Math.cbrt(A)) + 2, sc = STEP / Math.SQRT2;
+  const pts = [];
+  for (let x = -k; x <= k; x++) for (let y = -k; y <= k; y++) for (let z = -k; z <= k; z++){
+    if ((x + y + z) & 1) continue;                // FCC: susjedi na udaljenosti √2
+    pts.push([x * sc, y * sc, z * sc, Math.hypot(x, y, z) + 1e-6 * (x + 2 * y + 3 * z)]);
+  }
+  pts.sort((a, b) => a[3] - b[3]);
+  const nuc = pts.slice(0, A);
+  const c = [0, 1, 2].map(j => nuc.reduce((s, p) => s + p[j], 0) / A);   // centriraj
+  let R0 = NUC_R;
+  for (const p of nuc){ for (let j = 0; j < 3; j++) p[j] -= c[j]; R0 = Math.max(R0, Math.hypot(p[0], p[1], p[2]) + NUC_R); }
+
+  // tačno Z protona, izmiješanih sa neutronima
+  const order = nuc.map((_, i) => i).sort((a, b) => ((a * 0.618034) % 1) - ((b * 0.618034) % 1));
+  const isP = new Set(order.slice(0, d.z));
+
+  const nucGeo = new THREE.SphereGeometry(NUC_R, 16, 12);
+  const pMat = new THREE.MeshStandardMaterial({color: 0xc8261f, roughness: 0.4});
+  const nMat = new THREE.MeshStandardMaterial({color: 0x9a9aa2, roughness: 0.5});
+  nuc.forEach((p, i) => {
+    const mesh = new THREE.Mesh(nucGeo, isP.has(i) ? pMat : nMat);
+    mesh.position.set(p[0], p[1], p[2]);
+    model.add(mesh);
+  });
+
+  // elektronske ljuske: nagnute kružnice, elektroni rotiraju po njima
+  const eGeo = new THREE.SphereGeometry(0.12, 14, 10);
+  const electrons = [];
+  let outerR = R0 + 1;
+  (d.shells || []).forEach((n, i) => {
+    if (!n) return;
+    const R = R0 + 0.55 + i * 0.7;
+    outerR = R;
+    const col = SHELL_COL[i % SHELL_COL.length];
+    const orb = new THREE.Group();
+    orb.rotation.set(0.5 + i * 0.35, i * 0.9, 0);
+    model.add(orb);
+
+    const pts = [];
+    for (let k = 0; k <= 128; k++){
+      const a = (k / 128) * Math.PI * 2;
+      pts.push(new THREE.Vector3(R * Math.cos(a), 0, R * Math.sin(a)));
+    }
+    orb.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color: col, transparent: true, opacity: 0.55})
+    ));
+
+    const eMat = new THREE.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: 0.25});
+    const w = 1.2 / (i + 1) + 0.2;
+    for (let k = 0; k < n; k++){
+      const e = new THREE.Mesh(eGeo, eMat);
+      e.userData = {R, a: (k / n) * Math.PI * 2, w};
+      orb.add(e);
+      electrons.push(e);
+    }
+  });
+
+  // kamera i svjetla
+  const w0 = view.clientWidth || 600, h0 = view.clientHeight || 400;
+  const camera = new THREE.PerspectiveCamera(40, w0 / h0, 0.1, 200);
+  let dist = outerR * 2.3 + 3;
+  const minD = 3, maxD = 60;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+  sun.position.set(5, 8, 10);
+  scene.add(sun);
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w0, h0, false);
+  view.appendChild(renderer.domElement);
+
+  // rotacija mišem (i dodirom) i zoom točkićem
+  let dragging = false, lastX = 0, lastY = 0;
+  const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    model.rotation.y += (e.clientX - lastX) * 0.01;
+    model.rotation.x = Math.max(-1.4, Math.min(1.4, model.rotation.x + (e.clientY - lastY) * 0.01));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  const endDrag = () => { dragging = false; };
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+  el.addEventListener('wheel', e => {
+    e.preventDefault();
+    dist = Math.max(minD, Math.min(maxD, dist + e.deltaY * 0.01));
+  }, {passive: false});
+
+  const onResize = () => {
+    const w = view.clientWidth, h = view.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+  window.addEventListener('resize', onResize);
+
+  cur = {renderer, scene, raf: 0, onResize};
+  camera.position.set(0, 0, dist);
+  camera.lookAt(0, 0, 0);
+
+  let last = performance.now();
+  const loop = now => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    for (const e of electrons){
+      const u = e.userData;
+      u.a += u.w * dt;
+      e.position.set(u.R * Math.cos(u.a), 0, u.R * Math.sin(u.a));
+    }
+    if (!dragging) model.rotation.y += 0.25 * dt;
+    camera.position.z = dist;
+    renderer.render(scene, camera);
+    if (cur) cur.raf = requestAnimationFrame(loop);
+  };
+  cur.raf = requestAnimationFrame(loop);
+};
+
+// zatvaranje: dugme ×, klik pozadine, Escape (samo 3D prozor, ne i karticu ispod)
+document.getElementById('c3close').addEventListener('click', close3D);
+ov.addEventListener('click', e => { if (e.target === ov) close3D(); });
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && ov.classList.contains('show')){
+    e.stopImmediatePropagation();
+    close3D();
+  }
+}, true);
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e3289acf0b64976a41a3ea9ee27880c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
