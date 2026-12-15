@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://malibeg.github.io/periodni-sistem/sitemap.xml

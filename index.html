@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodni sistem elemenata – interaktivni, besplatan PDF za štampu</title>
+<meta name="description" content="Besplatan interaktivni periodni sistem elemenata za škole u BiH: 118 elemenata, nazivi na bosanskom, hrvatskom, srpskom i engleskom, PDF za štampu.">
+<meta name="keywords" content="periodni sistem elemenata, periodni sustav elemenata, периодни систем елемената, periodic table, PSE, hemija, kemija, hemijski elementi, kemijski elementi, atomska masa, škola, BiH, PDF za štampu">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://malibeg.github.io/periodni-sistem/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:site_name" content="Periodni sistem elemenata">
+<meta property="og:title" content="Periodni sistem elemenata – interaktivni, besplatan PDF za štampu">
+<meta property="og:description" content="Besplatan interaktivni periodni sistem elemenata za škole u BiH: 118 elemenata, nazivi na bosanskom, hrvatskom, srpskom i engleskom, PDF za štampu.">
+<meta property="og:url" content="https://malibeg.github.io/periodni-sistem/">
+<meta property="og:image" content="https://malibeg.github.io/periodni-sistem/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Periodni sistem elemenata – interaktivni, besplatan PDF za štampu">
+<meta name="twitter:description" content="Besplatan interaktivni periodni sistem elemenata za škole u BiH: 118 elemenata, nazivi na bosanskom, hrvatskom, srpskom i engleskom, PDF za štampu.">
+<meta name="twitter:image" content="https://malibeg.github.io/periodni-sistem/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Periodni sistem elemenata",
+ "alternateName": [
+  "Periodni sustav elemenata",
+  "Периодни систем елемената",
+  "Periodic Table of the Elements",
+  "PSE"
+ ],
+ "url": "https://malibeg.github.io/periodni-sistem/",
+ "description": "Besplatan interaktivni periodni sistem elemenata za škole u BiH: 118 elemenata, nazivi na bosanskom, hrvatskom, srpskom i engleskom, PDF za štampu.",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "inLanguage": [
+  "bs",
+  "hr",
+  "sr",
+  "en"
+ ],
+ "isAccessibleForFree": true,
+ "license": "https://opensource.org/licenses/MIT",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "BAM"
+ },
+ "audience": {
+  "@type": "EducationalAudience",
+  "educationalRole": "student"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Periodni sistem elemenata",
+  "sameAs": "https://bs.wikipedia.org/wiki/Periodni_sistem_elemenata"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "malibeg",
+  "url": "https://github.com/malibeg"
+ },
+ "codeRepository": "https://github.com/malibeg/periodni-sistem"
+}
+</script>
+<style>
+:root{
+  --c:66px; --gap:2px;
+  --ink:#1c1c1e; --muted:#606066; --line:rgba(0,0,0,.17); --bg:#fbfaf6;
+  --k-a:#f4a08a; --k-e:#f8c98a; --k-t:#f6e39a; --k-p:#bccfe6; --k-m:#cfe3a0;
+  --k-n:#a3dcb0; --k-h:#9fdcdc; --k-g:#b9c6f0; --k-l:#efbde0; --k-c:#e4c9f2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{max-width:1260px;margin:0 auto;padding:16px 14px 6px;display:flex;flex-wrap:wrap;
+  align-items:flex-end;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:26px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.hint{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.langs button{border:0;background:none;padding:7px 12px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.langs button.on{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.dl{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.dl[hidden]{display:none}.dl:disabled{opacity:.6;cursor:progress}
+.dls{font-size:12px;color:var(--muted);max-width:260px}
+
+.wrap{overflow-x:auto;padding:8px 14px 10px;-webkit-overflow-scrolling:touch}
+.pt{display:grid;width:max-content;margin:0 auto;gap:var(--gap);
+  grid-template-columns:24px repeat(18,var(--c));
+  grid-template-rows:34px repeat(7,var(--c)) 16px repeat(2,var(--c))}
+.gl{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.05}
+.gl b{font-size:13px}.gl small{font-size:10px;color:var(--muted)}
+.pl{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--muted)}
+.fl{grid-column:1/4;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;
+  font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+
+.el{position:relative;border:1px solid var(--line);border-radius:4px;cursor:pointer;
+  display:grid;grid-template-rows:13px 1fr 11px 13px;justify-items:center;align-items:center;
+  padding:1px 2px 2px;transition:transform .12s,box-shadow .12s,opacity .15s;user-select:none;overflow:hidden}
+.el:hover,.el:focus-visible{transform:scale(1.1);z-index:3;box-shadow:0 5px 16px rgba(0,0,0,.22);outline:none}
+.el>span{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-align:center}
+.el .top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 2px;height:13px;line-height:13px}
+.el .z{font-size:10.5px;font-weight:700}
+.el .en{font-size:9px;color:#36363b}
+.el .sym{font-size:22px;font-weight:800;line-height:24px;height:24px}
+.el .nm{font-size:8.6px;line-height:11px;height:11px;letter-spacing:-.01em}
+.el .nm.s{font-size:7.8px}.el .nm.xs{font-size:7px;letter-spacing:-.02em}
+.el .ms{font-size:9.5px;line-height:13px;height:13px;font-variant-numeric:tabular-nums;color:#2a2a2e}
+.sym.gas{color:#c8261f}.sym.liq{color:#1f57c8}
+.sym.syn{color:transparent;-webkit-text-stroke:1.1px #3a3a3e}
+.ph{border:1px dashed rgba(0,0,0,.3);border-radius:4px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center;line-height:1.2;cursor:pointer}
+.ph small{font-weight:500;font-size:9.5px}
+
+.k-a{background:var(--k-a)}.k-e{background:var(--k-e)}.k-t{background:var(--k-t)}.k-p{background:var(--k-p)}
+.k-m{background:var(--k-m)}.k-n{background:var(--k-n)}.k-h{background:var(--k-h)}.k-g{background:var(--k-g)}
+.k-l{background:var(--k-l)}.k-c{background:var(--k-c)}
+.pt.dim .el:not(.on),.pt.dim .ph:not(.on){opacity:.2}
+
+/* legenda u praznom prostoru iznad prelaznih metala */
+.lg{grid-column:4/14;grid-row:2/5;display:flex;gap:10px;align-items:flex-start;padding:2px 4px 0;font-size:10.5px}
+.key{width:112px;height:112px;flex:none;border:1px solid var(--line);border-radius:6px;
+  display:grid;grid-template-rows:20px 1fr 16px 18px;justify-items:center;align-items:center;padding:2px 4px 4px;overflow:hidden}
+.key .top{width:100%;display:flex;justify-content:space-between;padding:0 3px;line-height:20px}
+.key .z{font-size:15px;font-weight:700}.key .en{font-size:12px}
+.key .sym{font-size:38px;font-weight:800;line-height:40px}
+.key .nm{font-size:12px;line-height:16px}.key .ms{font-size:12px;line-height:18px}
+.kc{display:flex;flex-direction:column;justify-content:space-between;height:110px;padding:4px 0 8px;flex:none;width:108px;color:var(--muted);font-size:10px;line-height:1.15}
+.kc span{display:block;padding-left:12px;text-indent:-12px}
+.cats{display:grid;grid-template-columns:repeat(2,auto);gap:3px 10px;flex:none}
+.cats button{display:flex;align-items:center;gap:5px;border:0;background:none;padding:1px 2px;
+  font:inherit;font-size:10.5px;cursor:pointer;text-align:left;color:var(--ink);border-radius:4px;white-space:nowrap}
+.cats button i{width:13px;height:13px;border-radius:3px;border:1px solid var(--line);flex:none}
+.cats button.on{outline:2px solid var(--ink)}
+.sts{display:flex;flex-direction:column;gap:4px;flex:none}
+.sts h4,.cats-w h4{margin:0 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sts div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sts b{font-size:15px;width:22px;text-align:center}
+
+.about{max-width:900px;margin:8px auto 0;padding:0 16px 8px;font-size:15px;line-height:1.6}
+.about h2{font-size:20px;margin:26px 0 8px}
+.about details{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.about summary{cursor:pointer;padding:12px 14px;font-weight:700}
+.about .tw{overflow-x:auto;padding:0 8px 10px}
+.about table{border-collapse:collapse;font-size:13px;width:100%}
+.about th,.about td{padding:4px 8px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}
+.about th{position:sticky;top:0;background:#fff}
+footer{max-width:900px;margin:0 auto;padding:10px 16px 34px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+@media print{.about,footer{display:none}}
+.note{max-width:1260px;margin:4px auto 24px;padding:0 14px;font-size:11.5px;color:var(--muted);text-align:center}
+
+/* detalji elementa */
+.ov{position:fixed;inset:0;background:rgba(20,20,25,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.ov.show{display:flex}
+.card{background:#fff;border-radius:16px;width:min(520px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card .hd{padding:16px 18px 14px;display:flex;gap:14px;align-items:center;position:relative}
+.card .bigsym{width:84px;height:84px;flex:none;border-radius:10px;background:rgba(255,255,255,.55);
+  display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;position:relative}
+.card .bigsym small{position:absolute;top:4px;left:7px;font-size:13px;font-weight:700}
+.card h2{margin:0;font-size:24px}
+.card .sub{font-size:13px;margin-top:3px;color:#33333a}
+.card .x{position:absolute;top:8px;right:10px;border:0;background:rgba(255,255,255,.6);width:32px;height:32px;
+  border-radius:50%;font-size:18px;cursor:pointer}
+.card table{width:100%;border-collapse:collapse;font-size:14px}
+.card td,.card th{padding:8px 18px;border-top:1px solid #eee;text-align:left;vertical-align:top}
+.card th{font-weight:600;color:var(--muted);width:44%}
+.card .names td{font-size:13px}
+.card .pn{padding:10px 18px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid #eee}
+
+@media print{
+  @page{size:A4 landscape;margin:7mm}
+  html,body{background:#fff}
+  .ctrl,.hint,.ov,.fab{display:none!important}
+  header{padding:0 0 4px;justify-content:center}
+  .wrap{overflow:visible;padding:0}
+  .pt{zoom:.84}
+  .note{margin:2px auto 0;font-size:9px}
+  .el:hover{transform:none;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Periodni sistem elemenata</h1>
+    <p class="hint" id="hint">Klikni na element za detalje · klikni na vrstu u legendi da je istakneš</p>
+  </div>
+  <div class="ctrl">
+    <div class="langs" id="langs"></div>
+    <button class="btn dl" id="dlBtn" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="dlTxt">Preuzmi PDF</span></button>
+    <span class="dls" id="dlMsg" role="status"></span>
+  </div>
+</header>
+<div class="wrap"><div class="pt" id="pt"><div class="gl" style="grid-column:2;grid-row:1"><b>1</b><small>IA</small></div><div class="gl" style="grid-column:3;grid-row:1"><b>2</b><small>IIA</small></div><div class="gl" style="grid-column:4;grid-row:1"><b>3</b><small>IIIB</small></div><div class="gl" style="grid-column:5;grid-row:1"><b>4</b><small>IVB</small></div><div class="gl" style="grid-column:6;grid-row:1"><b>5</b><small>VB</small></div><div class="gl" style="grid-column:7;grid-row:1"><b>6</b><small>VIB</small></div><div class="gl" style="grid-column:8;grid-row:1"><b>7</b><small>VIIB</small></div><div class="gl" style="grid-column:9;grid-row:1"><b>8</b><small>VIIIB</small></div><div class="gl" style="grid-column:10;grid-row:1"><b>9</b><small>VIIIB</small></div><div class="gl" style="grid-column:11;grid-row:1"><b>10</b><small>VIIIB</small></div><div class="gl" style="grid-column:12;grid-row:1"><b>11</b><small>IB</small></div><div class="gl" style="grid-column:13;grid-row:1"><b>12</b><small>IIB</small></div><div class="gl" style="grid-column:14;grid-row:1"><b>13</b><small>IIIA</small></div><div class="gl" style="grid-column:15;grid-row:1"><b>14</b><small>IVA</small></div><div class="gl" style="grid-column:16;grid-row:1"><b>15</b><small>VA</small></div><div class="gl" style="grid-column:17;grid-row:1"><b>16</b><small>VIA</small></div><div class="gl" style="grid-column:18;grid-row:1"><b>17</b><small>VIIA</small></div><div class="gl" style="grid-column:19;grid-row:1"><b>18</b><small>VIIIA</small></div><div class="pl" style="grid-column:1;grid-row:2">1</div><div class="pl" style="grid-column:1;grid-row:3">2</div><div class="pl" style="grid-column:1;grid-row:4">3</div><div class="pl" style="grid-column:1;grid-row:5">4</div><div class="pl" style="grid-column:1;grid-row:6">5</div><div class="pl" style="grid-column:1;grid-row:7">6</div><div class="pl" style="grid-column:1;grid-row:8">7</div><div class="el k-n" tabindex="0" role="button" data-z="1" style="grid-column:2;grid-row:2" title="Vodik"><span class="top"><span class="z">1</span></span><span class="sym gas">H</span><span class="nm ">Vodik</span><span class="ms">1,008</span></div><div class="el k-g" tabindex="0" role="button" data-z="2" style="grid-column:19;grid-row:2" title="Helij"><span class="top"><span class="z">2</span></span><span class="sym gas">He</span><span class="nm ">Helij</span><span class="ms">4,0026</span></div><div class="el k-a" tabindex="0" role="button" data-z="3" style="grid-column:2;grid-row:3" title="Litij"><span class="top"><span class="z">3</span></span><span class="sym ">Li</span><span class="nm ">Litij</span><span class="ms">6,94</span></div><div class="el k-e" tabindex="0" role="button" data-z="4" style="grid-column:3;grid-row:3" title="Berilij"><span class="top"><span class="z">4</span></span><span class="sym ">Be</span><span class="nm ">Berilij</span><span class="ms">9,0122</span></div><div class="el k-m" tabindex="0" role="button" data-z="5" style="grid-column:14;grid-row:3" title="Bor"><span class="top"><span class="z">5</span></span><span class="sym ">B</span><span class="nm ">Bor</span><span class="ms">10,81</span></div><div class="el k-n" tabindex="0" role="button" data-z="6" style="grid-column:15;grid-row:3" title="Ugljik"><span class="top"><span class="z">6</span></span><span class="sym ">C</span><span class="nm ">Ugljik</span><span class="ms">12,011</span></div><div class="el k-n" tabindex="0" role="button" data-z="7" style="grid-column:16;grid-row:3" title="Dušik"><span class="top"><span class="z">7</span></span><span class="sym gas">N</span><span class="nm ">Dušik</span><span class="ms">14,007</span></div><div class="el k-n" tabindex="0" role="button" data-z="8" style="grid-column:17;grid-row:3" title="Kisik"><span class="top"><span class="z">8</span></span><span class="sym gas">O</span><span class="nm ">Kisik</span><span class="ms">15,999</span></div><div class="el k-h" tabindex="0" role="button" data-z="9" style="grid-column:18;grid-row:3" title="Fluor"><span class="top"><span class="z">9</span></span><span class="sym gas">F</span><span class="nm ">Fluor</span><span class="ms">18,998</span></div><div class="el k-g" tabindex="0" role="button" data-z="10" style="grid-column:19;grid-row:3" title="Neon"><span class="top"><span class="z">10</span></span><span class="sym gas">Ne</span><span class="nm ">Neon</span><span class="ms">20,180</span></div><div class="el k-a" tabindex="0" role="button" data-z="11" style="grid-column:2;grid-row:4" title="Natrij"><span class="top"><span class="z">11</span></span><span class="sym ">Na</span><span class="nm ">Natrij</span><span class="ms">22,990</span></div><div class="el k-e" tabindex="0" role="button" data-z="12" style="grid-column:3;grid-row:4" title="Magnezij"><span class="top"><span class="z">12</span></span><span class="sym ">Mg</span><span class="nm ">Magnezij</span><span class="ms">24,305</span></div><div class="el k-p" tabindex="0" role="button" data-z="13" style="grid-column:14;grid-row:4" title="Aluminij"><span class="top"><span class="z">13</span></span><span class="sym ">Al</span><span class="nm ">Aluminij</span><span class="ms">26,982</span></div><div class="el k-m" tabindex="0" role="button" data-z="14" style="grid-column:15;grid-row:4" title="Silicij"><span class="top"><span class="z">14</span></span><span class="sym ">Si</span><span class="nm ">Silicij</span><span class="ms">28,085</span></div><div class="el k-n" tabindex="0" role="button" data-z="15" style="grid-column:16;grid-row:4" title="Fosfor"><span class="top"><span class="z">15</span></span><span class="sym ">P</span><span class="nm ">Fosfor</span><span class="ms">30,974</span></div><div class="el k-n" tabindex="0" role="button" data-z="16" style="grid-column:17;grid-row:4" title="Sumpor"><span class="top"><span class="z">16</span></span><span class="sym ">S</span><span class="nm ">Sumpor</span><span class="ms">32,06</span></div><div class="el k-h" tabindex="0" role="button" data-z="17" style="grid-column:18;grid-row:4" title="Hlor"><span class="top"><span class="z">17</span></span><span class="sym gas">Cl</span><span class="nm ">Hlor</span><span class="ms">35,45</span></div><div class="el k-g" tabindex="0" role="button" data-z="18" style="grid-column:19;grid-row:4" title="Argon"><span class="top"><span class="z">18</span></span><span class="sym gas">Ar</span><span class="nm ">Argon</span><span class="ms">39,95</span></div><div class="el k-a" tabindex="0" role="button" data-z="19" style="grid-column:2;grid-row:5" title="Kalij"><span class="top"><span class="z">19</span></span><span class="sym ">K</span><span class="nm ">Kalij</span><span class="ms">39,098</span></div><div class="el k-e" tabindex="0" role="button" data-z="20" style="grid-column:3;grid-row:5" title="Kalcij"><span class="top"><span class="z">20</span></span><span class="sym ">Ca</span><span class="nm ">Kalcij</span><span class="ms">40,078</span></div><div class="el k-t" tabindex="0" role="button" data-z="21" style="grid-column:4;grid-row:5" title="Skandij"><span class="top"><span class="z">21</span></span><span class="sym ">Sc</span><span class="nm ">Skandij</span><span class="ms">44,956</span></div><div class="el k-t" tabindex="0" role="button" data-z="22" style="grid-column:5;grid-row:5" title="Titan"><span class="top"><span class="z">22</span></span><span class="sym ">Ti</span><span class="nm ">Titan</span><span class="ms">47,867</span></div><div class="el k-t" tabindex="0" role="button" data-z="23" style="grid-column:6;grid-row:5" title="Vanadij"><span class="top"><span class="z">23</span></span><span class="sym ">V</span><span class="nm ">Vanadij</span><span class="ms">50,942</span></div><div class="el k-t" tabindex="0" role="button" data-z="24" style="grid-column:7;grid-row:5" title="Hrom"><span class="top"><span class="z">24</span></span><span class="sym ">Cr</span><span class="nm ">Hrom</span><span class="ms">51,996</span></div><div class="el k-t" tabindex="0" role="button" data-z="25" style="grid-column:8;grid-row:5" title="Mangan"><span class="top"><span class="z">25</span></span><span class="sym ">Mn</span><span class="nm ">Mangan</span><span class="ms">54,938</span></div><div class="el k-t" tabindex="0" role="button" data-z="26" style="grid-column:9;grid-row:5" title="Željezo"><span class="top"><span class="z">26</span></span><span class="sym ">Fe</span><span class="nm ">Željezo</span><span class="ms">55,845</span></div><div class="el k-t" tabindex="0" role="button" data-z="27" style="grid-column:10;grid-row:5" title="Kobalt"><span class="top"><span class="z">27</span></span><span class="sym ">Co</span><span class="nm ">Kobalt</span><span class="ms">58,933</span></div><div class="el k-t" tabindex="0" role="button" data-z="28" style="grid-column:11;grid-row:5" title="Nikal"><span class="top"><span class="z">28</span></span><span class="sym ">Ni</span><span class="nm ">Nikal</span><span class="ms">58,693</span></div><div class="el k-t" tabindex="0" role="button" data-z="29" style="grid-column:12;grid-row:5" title="Bakar"><span class="top"><span class="z">29</span></span><span class="sym ">Cu</span><span class="nm ">Bakar</span><span class="ms">63,546</span></div><div class="el k-t" tabindex="0" role="button" data-z="30" style="grid-column:13;grid-row:5" title="Cink"><span class="top"><span class="z">30</span></span><span class="sym ">Zn</span><span class="nm ">Cink</span><span class="ms">65,38</span></div><div class="el k-p" tabindex="0" role="button" data-z="31" style="grid-column:14;grid-row:5" title="Galij"><span class="top"><span class="z">31</span></span><span class="sym ">Ga</span><span class="nm ">Galij</span><span class="ms">69,723</span></div><div class="el k-m" tabindex="0" role="button" data-z="32" style="grid-column:15;grid-row:5" title="Germanij"><span class="top"><span class="z">32</span></span><span class="sym ">Ge</span><span class="nm ">Germanij</span><span class="ms">72,630</span></div><div class="el k-m" tabindex="0" role="button" data-z="33" style="grid-column:16;grid-row:5" title="Arsen"><span class="top"><span class="z">33</span></span><span class="sym ">As</span><span class="nm ">Arsen</span><span class="ms">74,922</span></div><div class="el k-n" tabindex="0" role="button" data-z="34" style="grid-column:17;grid-row:5" title="Selen"><span class="top"><span class="z">34</span></span><span class="sym ">Se</span><span class="nm ">Selen</span><span class="ms">78,971</span></div><div class="el k-h" tabindex="0" role="button" data-z="35" style="grid-column:18;grid-row:5" title="Brom"><span class="top"><span class="z">35</span></span><span class="sym liq">Br</span><span class="nm ">Brom</span><span class="ms">79,904</span></div><div class="el k-g" tabindex="0" role="button" data-z="36" style="grid-column:19;grid-row:5" title="Kripton"><span class="top"><span class="z">36</span></span><span class="sym gas">Kr</span><span class="nm ">Kripton</span><span class="ms">83,798</span></div><div class="el k-a" tabindex="0" role="button" data-z="37" style="grid-column:2;grid-row:6" title="Rubidij"><span class="top"><span class="z">37</span></span><span class="sym ">Rb</span><span class="nm ">Rubidij</span><span class="ms">85,468</span></div><div class="el k-e" tabindex="0" role="button" data-z="38" style="grid-column:3;grid-row:6" title="Stroncij"><span class="top"><span class="z">38</span></span><span class="sym ">Sr</span><span class="nm ">Stroncij</span><span class="ms">87,62</span></div><div class="el k-t" tabindex="0" role="button" data-z="39" style="grid-column:4;grid-row:6" title="Itrij"><span class="top"><span class="z">39</span></span><span class="sym ">Y</span><span class="nm ">Itrij</span><span class="ms">88,906</span></div><div class="el k-t" tabindex="0" role="button" data-z="40" style="grid-column:5;grid-row:6" title="Cirkonij"><span class="top"><span class="z">40</span></span><span class="sym ">Zr</span><span class="nm ">Cirkonij</span><span class="ms">91,224</span></div><div class="el k-t" tabindex="0" role="button" data-z="41" style="grid-column:6;grid-row:6" title="Niobij"><span class="top"><span class="z">41</span></span><span class="sym ">Nb</span><span class="nm ">Niobij</span><span class="ms">92,906</span></div><div class="el k-t" tabindex="0" role="button" data-z="42" style="grid-column:7;grid-row:6" title="Molibden"><span class="top"><span class="z">42</span></span><span class="sym ">Mo</span><span class="nm ">Molibden</span><span class="ms">95,95</span></div><div class="el k-t" tabindex="0" role="button" data-z="43" style="grid-column:8;grid-row:6" title="Tehnecij"><span class="top"><span class="z">43</span></span><span class="sym syn">Tc</span><span class="nm ">Tehnecij</span><span class="ms">[98]</span></div><div class="el k-t" tabindex="0" role="button" data-z="44" style="grid-column:9;grid-row:6" title="Rutenij"><span class="top"><span class="z">44</span></span><span class="sym ">Ru</span><span class="nm ">Rutenij</span><span class="ms">101,07</span></div><div class="el k-t" tabindex="0" role="button" data-z="45" style="grid-column:10;grid-row:6" title="Rodij"><span class="top"><span class="z">45</span></span><span class="sym ">Rh</span><span class="nm ">Rodij</span><span class="ms">102,91</span></div><div class="el k-t" tabindex="0" role="button" data-z="46" style="grid-column:11;grid-row:6" title="Paladij"><span class="top"><span class="z">46</span></span><span class="sym ">Pd</span><span class="nm ">Paladij</span><span class="ms">106,42</span></div><div class="el k-t" tabindex="0" role="button" data-z="47" style="grid-column:12;grid-row:6" title="Srebro"><span class="top"><span class="z">47</span></span><span class="sym ">Ag</span><span class="nm ">Srebro</span><span class="ms">107,87</span></div><div class="el k-t" tabindex="0" role="button" data-z="48" style="grid-column:13;grid-row:6" title="Kadmij"><span class="top"><span class="z">48</span></span><span class="sym ">Cd</span><span class="nm ">Kadmij</span><span class="ms">112,41</span></div><div class="el k-p" tabindex="0" role="button" data-z="49" style="grid-column:14;grid-row:6" title="Indij"><span class="top"><span class="z">49</span></span><span class="sym ">In</span><span class="nm ">Indij</span><span class="ms">114,82</span></div><div class="el k-p" tabindex="0" role="button" data-z="50" style="grid-column:15;grid-row:6" title="Kalaj"><span class="top"><span class="z">50</span></span><span class="sym ">Sn</span><span class="nm ">Kalaj</span><span class="ms">118,71</span></div><div class="el k-m" tabindex="0" role="button" data-z="51" style="grid-column:16;grid-row:6" title="Antimon"><span class="top"><span class="z">51</span></span><span class="sym ">Sb</span><span class="nm ">Antimon</span><span class="ms">121,76</span></div><div class="el k-m" tabindex="0" role="button" data-z="52" style="grid-column:17;grid-row:6" title="Telur"><span class="top"><span class="z">52</span></span><span class="sym ">Te</span><span class="nm ">Telur</span><span class="ms">127,60</span></div><div class="el k-h" tabindex="0" role="button" data-z="53" style="grid-column:18;grid-row:6" title="Jod"><span class="top"><span class="z">53</span></span><span class="sym ">I</span><span class="nm ">Jod</span><span class="ms">126,90</span></div><div class="el k-g" tabindex="0" role="button" data-z="54" style="grid-column:19;grid-row:6" title="Ksenon"><span class="top"><span class="z">54</span></span><span class="sym gas">Xe</span><span class="nm ">Ksenon</span><span class="ms">131,29</span></div><div class="el k-a" tabindex="0" role="button" data-z="55" style="grid-column:2;grid-row:7" title="Cezij"><span class="top"><span class="z">55</span></span><span class="sym ">Cs</span><span class="nm ">Cezij</span><span class="ms">132,91</span></div><div class="el k-e" tabindex="0" role="button" data-z="56" style="grid-column:3;grid-row:7" title="Barij"><span class="top"><span class="z">56</span></span><span class="sym ">Ba</span><span class="nm ">Barij</span><span class="ms">137,33</span></div><div class="el k-l" tabindex="0" role="button" data-z="57" style="grid-column:4;grid-row:10" title="Lantan"><span class="top"><span class="z">57</span></span><span class="sym ">La</span><span class="nm ">Lantan</span><span class="ms">138,91</span></div><div class="el k-l" tabindex="0" role="button" data-z="58" style="grid-column:5;grid-row:10" title="Cerij"><span class="top"><span class="z">58</span></span><span class="sym ">Ce</span><span class="nm ">Cerij</span><span class="ms">140,12</span></div><div class="el k-l" tabindex="0" role="button" data-z="59" style="grid-column:6;grid-row:10" title="Prazeodimij"><span class="top"><span class="z">59</span></span><span class="sym ">Pr</span><span class="nm s">Prazeodimij</span><span class="ms">140,91</span></div><div class="el k-l" tabindex="0" role="button" data-z="60" style="grid-column:7;grid-row:10" title="Neodimij"><span class="top"><span class="z">60</span></span><span class="sym ">Nd</span><span class="nm ">Neodimij</span><span class="ms">144,24</span></div><div class="el k-l" tabindex="0" role="button" data-z="61" style="grid-column:8;grid-row:10" title="Prometij"><span class="top"><span class="z">61</span></span><span class="sym syn">Pm</span><span class="nm ">Prometij</span><span class="ms">[145]</span></div><div class="el k-l" tabindex="0" role="button" data-z="62" style="grid-column:9;grid-row:10" title="Samarij"><span class="top"><span class="z">62</span></span><span class="sym ">Sm</span><span class="nm ">Samarij</span><span class="ms">150,36</span></div><div class="el k-l" tabindex="0" role="button" data-z="63" style="grid-column:10;grid-row:10" title="Europij"><span class="top"><span class="z">63</span></span><span class="sym ">Eu</span><span class="nm ">Europij</span><span class="ms">151,96</span></div><div class="el k-l" tabindex="0" role="button" data-z="64" style="grid-column:11;grid-row:10" title="Gadolinij"><span class="top"><span class="z">64</span></span><span class="sym ">Gd</span><span class="nm ">Gadolinij</span><span class="ms">157,25</span></div><div class="el k-l" tabindex="0" role="button" data-z="65" style="grid-column:12;grid-row:10" title="Terbij"><span class="top"><span class="z">65</span></span><span class="sym ">Tb</span><span class="nm ">Terbij</span><span class="ms">158,93</span></div><div class="el k-l" tabindex="0" role="button" data-z="66" style="grid-column:13;grid-row:10" title="Disprozij"><span class="top"><span class="z">66</span></span><span class="sym ">Dy</span><span class="nm ">Disprozij</span><span class="ms">162,50</span></div><div class="el k-l" tabindex="0" role="button" data-z="67" style="grid-column:14;grid-row:10" title="Holmij"><span class="top"><span class="z">67</span></span><span class="sym ">Ho</span><span class="nm ">Holmij</span><span class="ms">164,93</span></div><div class="el k-l" tabindex="0" role="button" data-z="68" style="grid-column:15;grid-row:10" title="Erbij"><span class="top"><span class="z">68</span></span><span class="sym ">Er</span><span class="nm ">Erbij</span><span class="ms">167,26</span></div><div class="el k-l" tabindex="0" role="button" data-z="69" style="grid-column:16;grid-row:10" title="Tulij"><span class="top"><span class="z">69</span></span><span class="sym ">Tm</span><span class="nm ">Tulij</span><span class="ms">168,93</span></div><div class="el k-l" tabindex="0" role="button" data-z="70" style="grid-column:17;grid-row:10" title="Iterbij"><span class="top"><span class="z">70</span></span><span class="sym ">Yb</span><span class="nm ">Iterbij</span><span class="ms">173,05</span></div><div class="el k-l" tabindex="0" role="button" data-z="71" style="grid-column:18;grid-row:10" title="Lutecij"><span class="top"><span class="z">71</span></span><span class="sym ">Lu</span><span class="nm ">Lutecij</span><span class="ms">174,97</span></div><div class="el k-t" tabindex="0" role="button" data-z="72" style="grid-column:5;grid-row:7" title="Hafnij"><span class="top"><span class="z">72</span></span><span class="sym ">Hf</span><span class="nm ">Hafnij</span><span class="ms">178,49</span></div><div class="el k-t" tabindex="0" role="button" data-z="73" style="grid-column:6;grid-row:7" title="Tantal"><span class="top"><span class="z">73</span></span><span class="sym ">Ta</span><span class="nm ">Tantal</span><span class="ms">180,95</span></div><div class="el k-t" tabindex="0" role="button" data-z="74" style="grid-column:7;grid-row:7" title="Volfram"><span class="top"><span class="z">74</span></span><span class="sym ">W</span><span class="nm ">Volfram</span><span class="ms">183,84</span></div><div class="el k-t" tabindex="0" role="button" data-z="75" style="grid-column:8;grid-row:7" title="Renij"><span class="top"><span class="z">75</span></span><span class="sym ">Re</span><span class="nm ">Renij</span><span class="ms">186,21</span></div><div class="el k-t" tabindex="0" role="button" data-z="76" style="grid-column:9;grid-row:7" title="Osmij"><span class="top"><span class="z">76</span></span><span class="sym ">Os</span><span class="nm ">Osmij</span><span class="ms">190,23</span></div><div class="el k-t" tabindex="0" role="button" data-z="77" style="grid-column:10;grid-row:7" title="Iridij"><span class="top"><span class="z">77</span></span><span class="sym ">Ir</span><span class="nm ">Iridij</span><span class="ms">192,22</span></div><div class="el k-t" tabindex="0" role="button" data-z="78" style="grid-column:11;grid-row:7" title="Platina"><span class="top"><span class="z">78</span></span><span class="sym ">Pt</span><span class="nm ">Platina</span><span class="ms">195,08</span></div><div class="el k-t" tabindex="0" role="button" data-z="79" style="grid-column:12;grid-row:7" title="Zlato"><span class="top"><span class="z">79</span></span><span class="sym ">Au</span><span class="nm ">Zlato</span><span class="ms">196,97</span></div><div class="el k-t" tabindex="0" role="button" data-z="80" style="grid-column:13;grid-row:7" title="Živa"><span class="top"><span class="z">80</span></span><span class="sym liq">Hg</span><span class="nm ">Živa</span><span class="ms">200,59</span></div><div class="el k-p" tabindex="0" role="button" data-z="81" style="grid-column:14;grid-row:7" title="Talij"><span class="top"><span class="z">81</span></span><span class="sym ">Tl</span><span class="nm ">Talij</span><span class="ms">204,38</span></div><div class="el k-p" tabindex="0" role="button" data-z="82" style="grid-column:15;grid-row:7" title="Olovo"><span class="top"><span class="z">82</span></span><span class="sym ">Pb</span><span class="nm ">Olovo</span><span class="ms">207,2</span></div><div class="el k-p" tabindex="0" role="button" data-z="83" style="grid-column:16;grid-row:7" title="Bizmut"><span class="top"><span class="z">83</span></span><span class="sym ">Bi</span><span class="nm ">Bizmut</span><span class="ms">208,98</span></div><div class="el k-p" tabindex="0" role="button" data-z="84" style="grid-column:17;grid-row:7" title="Polonij"><span class="top"><span class="z">84</span></span><span class="sym ">Po</span><span class="nm ">Polonij</span><span class="ms">[209]</span></div><div class="el k-h" tabindex="0" role="button" data-z="85" style="grid-column:18;grid-row:7" title="Astat"><span class="top"><span class="z">85</span></span><span class="sym ">At</span><span class="nm ">Astat</span><span class="ms">[210]</span></div><div class="el k-g" tabindex="0" role="button" data-z="86" style="grid-column:19;grid-row:7" title="Radon"><span class="top"><span class="z">86</span></span><span class="sym gas">Rn</span><span class="nm ">Radon</span><span class="ms">[222]</span></div><div class="el k-a" tabindex="0" role="button" data-z="87" style="grid-column:2;grid-row:8" title="Francij"><span class="top"><span class="z">87</span></span><span class="sym ">Fr</span><span class="nm ">Francij</span><span class="ms">[223]</span></div><div class="el k-e" tabindex="0" role="button" data-z="88" style="grid-column:3;grid-row:8" title="Radij"><span class="top"><span class="z">88</span></span><span class="sym ">Ra</span><span class="nm ">Radij</span><span class="ms">[226]</span></div><div class="el k-c" tabindex="0" role="button" data-z="89" style="grid-column:4;grid-row:11" title="Aktinij"><span class="top"><span class="z">89</span></span><span class="sym ">Ac</span><span class="nm ">Aktinij</span><span class="ms">[227]</span></div><div class="el k-c" tabindex="0" role="button" data-z="90" style="grid-column:5;grid-row:11" title="Torij"><span class="top"><span class="z">90</span></span><span class="sym ">Th</span><span class="nm ">Torij</span><span class="ms">232,04</span></div><div class="el k-c" tabindex="0" role="button" data-z="91" style="grid-column:6;grid-row:11" title="Protaktinij"><span class="top"><span class="z">91</span></span><span class="sym ">Pa</span><span class="nm s">Protaktinij</span><span class="ms">231,04</span></div><div class="el k-c" tabindex="0" role="button" data-z="92" style="grid-column:7;grid-row:11" title="Uran"><span class="top"><span class="z">92</span></span><span class="sym ">U</span><span class="nm ">Uran</span><span class="ms">238,03</span></div><div class="el k-c" tabindex="0" role="button" data-z="93" style="grid-column:8;grid-row:11" title="Neptunij"><span class="top"><span class="z">93</span></span><span class="sym syn">Np</span><span class="nm ">Neptunij</span><span class="ms">[237]</span></div><div class="el k-c" tabindex="0" role="button" data-z="94" style="grid-column:9;grid-row:11" title="Plutonij"><span class="top"><span class="z">94</span></span><span class="sym syn">Pu</span><span class="nm ">Plutonij</span><span class="ms">[244]</span></div><div class="el k-c" tabindex="0" role="button" data-z="95" style="grid-column:10;grid-row:11" title="Americij"><span class="top"><span class="z">95</span></span><span class="sym syn">Am</span><span class="nm ">Americij</span><span class="ms">[243]</span></div><div class="el k-c" tabindex="0" role="button" data-z="96" style="grid-column:11;grid-row:11" title="Kirij"><span class="top"><span class="z">96</span></span><span class="sym syn">Cm</span><span class="nm ">Kirij</span><span class="ms">[247]</span></div><div class="el k-c" tabindex="0" role="button" data-z="97" style="grid-column:12;grid-row:11" title="Berkelij"><span class="top"><span class="z">97</span></span><span class="sym syn">Bk</span><span class="nm ">Berkelij</span><span class="ms">[247]</span></div><div class="el k-c" tabindex="0" role="button" data-z="98" style="grid-column:13;grid-row:11" title="Kalifornij"><span class="top"><span class="z">98</span></span><span class="sym syn">Cf</span><span class="nm ">Kalifornij</span><span class="ms">[251]</span></div><div class="el k-c" tabindex="0" role="button" data-z="99" style="grid-column:14;grid-row:11" title="Ajnštajnij"><span class="top"><span class="z">99</span></span><span class="sym syn">Es</span><span class="nm ">Ajnštajnij</span><span class="ms">[252]</span></div><div class="el k-c" tabindex="0" role="button" data-z="100" style="grid-column:15;grid-row:11" title="Fermij"><span class="top"><span class="z">100</span></span><span class="sym syn">Fm</span><span class="nm ">Fermij</span><span class="ms">[257]</span></div><div class="el k-c" tabindex="0" role="button" data-z="101" style="grid-column:16;grid-row:11" title="Mendelevij"><span class="top"><span class="z">101</span></span><span class="sym syn">Md</span><span class="nm ">Mendelevij</span><span class="ms">[258]</span></div><div class="el k-c" tabindex="0" role="button" data-z="102" style="grid-column:17;grid-row:11" title="Nobelij"><span class="top"><span class="z">102</span></span><span class="sym syn">No</span><span class="nm ">Nobelij</span><span class="ms">[259]</span></div><div class="el k-c" tabindex="0" role="button" data-z="103" style="grid-column:18;grid-row:11" title="Lorensij"><span class="top"><span class="z">103</span></span><span class="sym syn">Lr</span><span class="nm ">Lorensij</span><span class="ms">[266]</span></div><div class="el k-t" tabindex="0" role="button" data-z="104" style="grid-column:5;grid-row:8" title="Raderfordij"><span class="top"><span class="z">104</span></span><span class="sym syn">Rf</span><span class="nm s">Raderfordij</span><span class="ms">[267]</span></div><div class="el k-t" tabindex="0" role="button" data-z="105" style="grid-column:6;grid-row:8" title="Dubnij"><span class="top"><span class="z">105</span></span><span class="sym syn">Db</span><span class="nm ">Dubnij</span><span class="ms">[268]</span></div><div class="el k-t" tabindex="0" role="button" data-z="106" style="grid-column:7;grid-row:8" title="Siborgij"><span class="top"><span class="z">106</span></span><span class="sym syn">Sg</span><span class="nm ">Siborgij</span><span class="ms">[269]</span></div><div class="el k-t" tabindex="0" role="button" data-z="107" style="grid-column:8;grid-row:8" title="Borij"><span class="top"><span class="z">107</span></span><span class="sym syn">Bh</span><span class="nm ">Borij</span><span class="ms">[270]</span></div><div class="el k-t" tabindex="0" role="button" data-z="108" style="grid-column:9;grid-row:8" title="Hasij"><span class="top"><span class="z">108</span></span><span class="sym syn">Hs</span><span class="nm ">Hasij</span><span class="ms">[269]</span></div><div class="el k-t" tabindex="0" role="button" data-z="109" style="grid-column:10;grid-row:8" title="Majtnerij"><span class="top"><span class="z">109</span></span><span class="sym syn">Mt</span><span class="nm ">Majtnerij</span><span class="ms">[278]</span></div><div class="el k-t" tabindex="0" role="button" data-z="110" style="grid-column:11;grid-row:8" title="Darmštatij"><span class="top"><span class="z">110</span></span><span class="sym syn">Ds</span><span class="nm ">Darmštatij</span><span class="ms">[281]</span></div><div class="el k-t" tabindex="0" role="button" data-z="111" style="grid-column:12;grid-row:8" title="Rendgenij"><span class="top"><span class="z">111</span></span><span class="sym syn">Rg</span><span class="nm ">Rendgenij</span><span class="ms">[282]</span></div><div class="el k-t" tabindex="0" role="button" data-z="112" style="grid-column:13;grid-row:8" title="Kopernicij"><span class="top"><span class="z">112</span></span><span class="sym syn">Cn</span><span class="nm ">Kopernicij</span><span class="ms">[285]</span></div><div class="el k-p" tabindex="0" role="button" data-z="113" style="grid-column:14;grid-row:8" title="Nihonij"><span class="top"><span class="z">113</span></span><span class="sym syn">Nh</span><span class="nm ">Nihonij</span><span class="ms">[286]</span></div><div class="el k-p" tabindex="0" role="button" data-z="114" style="grid-column:15;grid-row:8" title="Flerovij"><span class="top"><span class="z">114</span></span><span class="sym syn">Fl</span><span class="nm ">Flerovij</span><span class="ms">[289]</span></div><div class="el k-p" tabindex="0" role="button" data-z="115" style="grid-column:16;grid-row:8" title="Moskovij"><span class="top"><span class="z">115</span></span><span class="sym syn">Mc</span><span class="nm ">Moskovij</span><span class="ms">[290]</span></div><div class="el k-p" tabindex="0" role="button" data-z="116" style="grid-column:17;grid-row:8" title="Livermorij"><span class="top"><span class="z">116</span></span><span class="sym syn">Lv</span><span class="nm ">Livermorij</span><span class="ms">[293]</span></div><div class="el k-h" tabindex="0" role="button" data-z="117" style="grid-column:18;grid-row:8" title="Tenes"><span class="top"><span class="z">117</span></span><span class="sym syn">Ts</span><span class="nm ">Tenes</span><span class="ms">[294]</span></div><div class="el k-g" tabindex="0" role="button" data-z="118" style="grid-column:19;grid-row:8" title="Oganeson"><span class="top"><span class="z">118</span></span><span class="sym syn">Og</span><span class="nm ">Oganeson</span><span class="ms">[294]</span></div><div class="ph k-l" data-cat="l" style="grid-column:4;grid-row:7">57–71<small>La–Lu</small></div><div class="ph k-c" data-cat="c" style="grid-column:4;grid-row:8">89–103<small>Ac–Lr</small></div><div class="fl" style="grid-row:10">Lantanoidi</div><div class="fl" style="grid-row:11">Aktinoidi</div><div class="lg">
+    <div class="key k-n"><span class="top"><span class="z">6</span></span><span class="sym ">C</span><span class="nm">Ugljik</span><span class="ms">12,011</span></div>
+    <div class="kc"><span>↖ atomski (redni) broj</span><span>← simbol</span><span>← naziv</span><span>← relativna atomska masa</span></div>
+    <div class="cats-w"><h4>Vrsta elementa</h4><div class="cats"><button data-cat="a" class=""><i class="k-a"></i>Alkalni metali</button><button data-cat="e" class=""><i class="k-e"></i>Zemnoalkalni metali</button><button data-cat="t" class=""><i class="k-t"></i>Prelazni metali</button><button data-cat="p" class=""><i class="k-p"></i>Ostali metali</button><button data-cat="m" class=""><i class="k-m"></i>Metaloidi (polumetali)</button><button data-cat="n" class=""><i class="k-n"></i>Nemetali</button><button data-cat="h" class=""><i class="k-h"></i>Halogeni elementi</button><button data-cat="g" class=""><i class="k-g"></i>Plemeniti gasovi</button><button data-cat="l" class=""><i class="k-l"></i>Lantanoidi</button><button data-cat="c" class=""><i class="k-c"></i>Aktinoidi</button></div></div>
+    <div class="sts"><h4>Agregatno stanje (25 °C)</h4>
+      <div><b style="color:#1c1c1e">C</b>čvrsto</div>
+      <div><b style="color:#1f57c8">Br</b>tečno</div>
+      <div><b style="color:#c8261f">O</b>gasovito</div>
+      <div><b style="color:transparent;-webkit-text-stroke:1px #3a3a3e">Tc</b>sintetički element</div>
+    </div></div></div></div>
+<p class="note" id="note">Relativne atomske mase prema IUPAC/CIAAW (zaokružene). Vrijednosti u [ ] su maseni brojevi najstabilnijeg izotopa. Osobine elemenata 104–118 su uglavnom predviđene.</p>
+
+<section class="about" lang="bs">
+  <h2>O ovom periodnom sistemu</h2>
+  <p>Ovo je besplatan, interaktivni <strong>periodni sistem elemenata</strong> napravljen za osnovne i srednje škole u Bosni i Hercegovini.
+  Svih 118 hemijskih elemenata prikazano je s atomskim (rednim) brojem, simbolom, nazivom i relativnom atomskom masom, obojeno po vrsti elementa
+  (alkalni i zemnoalkalni metali, prelazni metali, metaloidi, nemetali, halogeni elementi, plemeniti gasovi, lantanoidi i aktinoidi).
+  Klikom na element vidi se elektronska konfiguracija, raspored elektrona po ljuskama (K, L, M…), oksidacioni brojevi, grupa, perioda i blok.</p>
+  <p>Nazivi su dostupni na <strong>bosanskom</strong> (npr. vodik, kisik, hlor), <strong>hrvatskom</strong> (periodni sustav elemenata),
+  <strong>srpskom</strong> latinicom i ćirilicom (vodonik, kiseonik, периодни систем елемената) i <strong>engleskom</strong> (periodic table of the elements).
+  Dugme „Preuzmi PDF“ pravi tabelu na jednoj A4 stranici, spremnu za štampu.</p>
+  <p lang="en">Free interactive periodic table of the elements for schools, with element names in Bosnian, Croatian, Serbian (Latin and Cyrillic) and English, and a printable A4 PDF download.</p>
+  <details>
+    <summary>Popis svih 118 elemenata (nazivi na svim jezicima)</summary>
+    <div class="tw"><table>
+      <thead><tr><th>Z</th><th>Simbol</th><th>Bosanski</th><th>Hrvatski</th><th>Srpski</th><th>Српски</th><th>English</th><th>Ar</th></tr></thead>
+      <tbody><tr><td>1</td><td>H</td><td>Vodik</td><td>Vodik</td><td>Vodonik</td><td>Водоник</td><td>Hydrogen</td><td>1,008</td></tr><tr><td>2</td><td>He</td><td>Helij</td><td>Helij</td><td>Helijum</td><td>Хелијум</td><td>Helium</td><td>4,0026</td></tr><tr><td>3</td><td>Li</td><td>Litij</td><td>Litij</td><td>Litijum</td><td>Литијум</td><td>Lithium</td><td>6,94</td></tr><tr><td>4</td><td>Be</td><td>Berilij</td><td>Berilij</td><td>Berilijum</td><td>Берилијум</td><td>Beryllium</td><td>9,0122</td></tr><tr><td>5</td><td>B</td><td>Bor</td><td>Bor</td><td>Bor</td><td>Бор</td><td>Boron</td><td>10,81</td></tr><tr><td>6</td><td>C</td><td>Ugljik</td><td>Ugljik</td><td>Ugljenik</td><td>Угљеник</td><td>Carbon</td><td>12,011</td></tr><tr><td>7</td><td>N</td><td>Dušik</td><td>Dušik</td><td>Azot</td><td>Азот</td><td>Nitrogen</td><td>14,007</td></tr><tr><td>8</td><td>O</td><td>Kisik</td><td>Kisik</td><td>Kiseonik</td><td>Кисеоник</td><td>Oxygen</td><td>15,999</td></tr><tr><td>9</td><td>F</td><td>Fluor</td><td>Fluor</td><td>Fluor</td><td>Флуор</td><td>Fluorine</td><td>18,998</td></tr><tr><td>10</td><td>Ne</td><td>Neon</td><td>Neon</td><td>Neon</td><td>Неон</td><td>Neon</td><td>20,180</td></tr><tr><td>11</td><td>Na</td><td>Natrij</td><td>Natrij</td><td>Natrijum</td><td>Натријум</td><td>Sodium</td><td>22,990</td></tr><tr><td>12</td><td>Mg</td><td>Magnezij</td><td>Magnezij</td><td>Magnezijum</td><td>Магнезијум</td><td>Magnesium</td><td>24,305</td></tr><tr><td>13</td><td>Al</td><td>Aluminij</td><td>Aluminij</td><td>Aluminijum</td><td>Алуминијум</td><td>Aluminium</td><td>26,982</td></tr><tr><td>14</td><td>Si</td><td>Silicij</td><td>Silicij</td><td>Silicijum</td><td>Силицијум</td><td>Silicon</td><td>28,085</td></tr><tr><td>15</td><td>P</td><td>Fosfor</td><td>Fosfor</td><td>Fosfor</td><td>Фосфор</td><td>Phosphorus</td><td>30,974</td></tr><tr><td>16</td><td>S</td><td>Sumpor</td><td>Sumpor</td><td>Sumpor</td><td>Сумпор</td><td>Sulfur</td><td>32,06</td></tr><tr><td>17</td><td>Cl</td><td>Hlor</td><td>Klor</td><td>Hlor</td><td>Хлор</td><td>Chlorine</td><td>35,45</td></tr><tr><td>18</td><td>Ar</td><td>Argon</td><td>Argon</td><td>Argon</td><td>Аргон</td><td>Argon</td><td>39,95</td></tr><tr><td>19</td><td>K</td><td>Kalij</td><td>Kalij</td><td>Kalijum</td><td>Калијум</td><td>Potassium</td><td>39,098</td></tr><tr><td>20</td><td>Ca</td><td>Kalcij</td><td>Kalcij</td><td>Kalcijum</td><td>Калцијум</td><td>Calcium</td><td>40,078</td></tr><tr><td>21</td><td>Sc</td><td>Skandij</td><td>Skandij</td><td>Skandijum</td><td>Скандијум</td><td>Scandium</td><td>44,956</td></tr><tr><td>22</td><td>Ti</td><td>Titan</td><td>Titanij</td><td>Titan</td><td>Титан</td><td>Titanium</td><td>47,867</td></tr><tr><td>23</td><td>V</td><td>Vanadij</td><td>Vanadij</td><td>Vanadijum</td><td>Ванадијум</td><td>Vanadium</td><td>50,942</td></tr><tr><td>24</td><td>Cr</td><td>Hrom</td><td>Krom</td><td>Hrom</td><td>Хром</td><td>Chromium</td><td>51,996</td></tr><tr><td>25</td><td>Mn</td><td>Mangan</td><td>Mangan</td><td>Mangan</td><td>Манган</td><td>Manganese</td><td>54,938</td></tr><tr><td>26</td><td>Fe</td><td>Željezo</td><td>Željezo</td><td>Gvožđe</td><td>Гвожђе</td><td>Iron</td><td>55,845</td></tr><tr><td>27</td><td>Co</td><td>Kobalt</td><td>Kobalt</td><td>Kobalt</td><td>Кобалт</td><td>Cobalt</td><td>58,933</td></tr><tr><td>28</td><td>Ni</td><td>Nikal</td><td>Nikal</td><td>Nikl</td><td>Никл</td><td>Nickel</td><td>58,693</td></tr><tr><td>29</td><td>Cu</td><td>Bakar</td><td>Bakar</td><td>Bakar</td><td>Бакар</td><td>Copper</td><td>63,546</td></tr><tr><td>30</td><td>Zn</td><td>Cink</td><td>Cink</td><td>Cink</td><td>Цинк</td><td>Zinc</td><td>65,38</td></tr><tr><td>31</td><td>Ga</td><td>Galij</td><td>Galij</td><td>Galijum</td><td>Галијум</td><td>Gallium</td><td>69,723</td></tr><tr><td>32</td><td>Ge</td><td>Germanij</td><td>Germanij</td><td>Germanijum</td><td>Германијум</td><td>Germanium</td><td>72,630</td></tr><tr><td>33</td><td>As</td><td>Arsen</td><td>Arsen</td><td>Arsen</td><td>Арсен</td><td>Arsenic</td><td>74,922</td></tr><tr><td>34</td><td>Se</td><td>Selen</td><td>Selenij</td><td>Selen</td><td>Селен</td><td>Selenium</td><td>78,971</td></tr><tr><td>35</td><td>Br</td><td>Brom</td><td>Brom</td><td>Brom</td><td>Бром</td><td>Bromine</td><td>79,904</td></tr><tr><td>36</td><td>Kr</td><td>Kripton</td><td>Kripton</td><td>Kripton</td><td>Криптон</td><td>Krypton</td><td>83,798</td></tr><tr><td>37</td><td>Rb</td><td>Rubidij</td><td>Rubidij</td><td>Rubidijum</td><td>Рубидијум</td><td>Rubidium</td><td>85,468</td></tr><tr><td>38</td><td>Sr</td><td>Stroncij</td><td>Stroncij</td><td>Stroncijum</td><td>Стронцијум</td><td>Strontium</td><td>87,62</td></tr><tr><td>39</td><td>Y</td><td>Itrij</td><td>Itrij</td><td>Itrijum</td><td>Итријум</td><td>Yttrium</td><td>88,906</td></tr><tr><td>40</td><td>Zr</td><td>Cirkonij</td><td>Cirkonij</td><td>Cirkonijum</td><td>Цирконијум</td><td>Zirconium</td><td>91,224</td></tr><tr><td>41</td><td>Nb</td><td>Niobij</td><td>Niobij</td><td>Niobijum</td><td>Ниобијум</td><td>Niobium</td><td>92,906</td></tr><tr><td>42</td><td>Mo</td><td>Molibden</td><td>Molibden</td><td>Molibden</td><td>Молибден</td><td>Molybdenum</td><td>95,95</td></tr><tr><td>43</td><td>Tc</td><td>Tehnecij</td><td>Tehnecij</td><td>Tehnecijum</td><td>Технецијум</td><td>Technetium</td><td>[98]</td></tr><tr><td>44</td><td>Ru</td><td>Rutenij</td><td>Rutenij</td><td>Rutenijum</td><td>Рутенијум</td><td>Ruthenium</td><td>101,07</td></tr><tr><td>45</td><td>Rh</td><td>Rodij</td><td>Rodij</td><td>Rodijum</td><td>Родијум</td><td>Rhodium</td><td>102,91</td></tr><tr><td>46</td><td>Pd</td><td>Paladij</td><td>Paladij</td><td>Paladijum</td><td>Паладијум</td><td>Palladium</td><td>106,42</td></tr><tr><td>47</td><td>Ag</td><td>Srebro</td><td>Srebro</td><td>Srebro</td><td>Сребро</td><td>Silver</td><td>107,87</td></tr><tr><td>48</td><td>Cd</td><td>Kadmij</td><td>Kadmij</td><td>Kadmijum</td><td>Кадмијум</td><td>Cadmium</td><td>112,41</td></tr><tr><td>49</td><td>In</td><td>Indij</td><td>Indij</td><td>Indijum</td><td>Индијум</td><td>Indium</td><td>114,82</td></tr><tr><td>50</td><td>Sn</td><td>Kalaj</td><td>Kositar</td><td>Kalaj</td><td>Калај</td><td>Tin</td><td>118,71</td></tr><tr><td>51</td><td>Sb</td><td>Antimon</td><td>Antimon</td><td>Antimon</td><td>Антимон</td><td>Antimony</td><td>121,76</td></tr><tr><td>52</td><td>Te</td><td>Telur</td><td>Telurij</td><td>Telur</td><td>Телур</td><td>Tellurium</td><td>127,60</td></tr><tr><td>53</td><td>I</td><td>Jod</td><td>Jod</td><td>Jod</td><td>Јод</td><td>Iodine</td><td>126,90</td></tr><tr><td>54</td><td>Xe</td><td>Ksenon</td><td>Ksenon</td><td>Ksenon</td><td>Ксенон</td><td>Xenon</td><td>131,29</td></tr><tr><td>55</td><td>Cs</td><td>Cezij</td><td>Cezij</td><td>Cezijum</td><td>Цезијум</td><td>Caesium</td><td>132,91</td></tr><tr><td>56</td><td>Ba</td><td>Barij</td><td>Barij</td><td>Barijum</td><td>Баријум</td><td>Barium</td><td>137,33</td></tr><tr><td>57</td><td>La</td><td>Lantan</td><td>Lantan</td><td>Lantan</td><td>Лантан</td><td>Lanthanum</td><td>138,91</td></tr><tr><td>58</td><td>Ce</td><td>Cerij</td><td>Cerij</td><td>Cerijum</td><td>Церијум</td><td>Cerium</td><td>140,12</td></tr><tr><td>59</td><td>Pr</td><td>Prazeodimij</td><td>Prazeodimij</td><td>Prazeodijum</td><td>Празеодијум</td><td>Praseodymium</td><td>140,91</td></tr><tr><td>60</td><td>Nd</td><td>Neodimij</td><td>Neodimij</td><td>Neodijum</td><td>Неодијум</td><td>Neodymium</td><td>144,24</td></tr><tr><td>61</td><td>Pm</td><td>Prometij</td><td>Prometij</td><td>Prometijum</td><td>Прометијум</td><td>Promethium</td><td>[145]</td></tr><tr><td>62</td><td>Sm</td><td>Samarij</td><td>Samarij</td><td>Samarijum</td><td>Самаријум</td><td>Samarium</td><td>150,36</td></tr><tr><td>63</td><td>Eu</td><td>Europij</td><td>Europij</td><td>Europijum</td><td>Еуропијум</td><td>Europium</td><td>151,96</td></tr><tr><td>64</td><td>Gd</td><td>Gadolinij</td><td>Gadolinij</td><td>Gadolinijum</td><td>Гадолинијум</td><td>Gadolinium</td><td>157,25</td></tr><tr><td>65</td><td>Tb</td><td>Terbij</td><td>Terbij</td><td>Terbijum</td><td>Тербијум</td><td>Terbium</td><td>158,93</td></tr><tr><td>66</td><td>Dy</td><td>Disprozij</td><td>Disprozij</td><td>Disprozijum</td><td>Диспрозијум</td><td>Dysprosium</td><td>162,50</td></tr><tr><td>67</td><td>Ho</td><td>Holmij</td><td>Holmij</td><td>Holmijum</td><td>Холмијум</td><td>Holmium</td><td>164,93</td></tr><tr><td>68</td><td>Er</td><td>Erbij</td><td>Erbij</td><td>Erbijum</td><td>Ербијум</td><td>Erbium</td><td>167,26</td></tr><tr><td>69</td><td>Tm</td><td>Tulij</td><td>Tulij</td><td>Tulijum</td><td>Тулијум</td><td>Thulium</td><td>168,93</td></tr><tr><td>70</td><td>Yb</td><td>Iterbij</td><td>Iterbij</td><td>Iterbijum</td><td>Итербијум</td><td>Ytterbium</td><td>173,05</td></tr><tr><td>71</td><td>Lu</td><td>Lutecij</td><td>Lutecij</td><td>Lutecijum</td><td>Лутецијум</td><td>Lutetium</td><td>174,97</td></tr><tr><td>72</td><td>Hf</td><td>Hafnij</td><td>Hafnij</td><td>Hafnijum</td><td>Хафнијум</td><td>Hafnium</td><td>178,49</td></tr><tr><td>73</td><td>Ta</td><td>Tantal</td><td>Tantal</td><td>Tantal</td><td>Тантал</td><td>Tantalum</td><td>180,95</td></tr><tr><td>74</td><td>W</td><td>Volfram</td><td>Volfram</td><td>Volfram</td><td>Волфрам</td><td>Tungsten</td><td>183,84</td></tr><tr><td>75</td><td>Re</td><td>Renij</td><td>Renij</td><td>Renijum</td><td>Ренијум</td><td>Rhenium</td><td>186,21</td></tr><tr><td>76</td><td>Os</td><td>Osmij</td><td>Osmij</td><td>Osmijum</td><td>Осмијум</td><td>Osmium</td><td>190,23</td></tr><tr><td>77</td><td>Ir</td><td>Iridij</td><td>Iridij</td><td>Iridijum</td><td>Иридијум</td><td>Iridium</td><td>192,22</td></tr><tr><td>78</td><td>Pt</td><td>Platina</td><td>Platina</td><td>Platina</td><td>Платина</td><td>Platinum</td><td>195,08</td></tr><tr><td>79</td><td>Au</td><td>Zlato</td><td>Zlato</td><td>Zlato</td><td>Злато</td><td>Gold</td><td>196,97</td></tr><tr><td>80</td><td>Hg</td><td>Živa</td><td>Živa</td><td>Živa</td><td>Жива</td><td>Mercury</td><td>200,59</td></tr><tr><td>81</td><td>Tl</td><td>Talij</td><td>Talij</td><td>Talijum</td><td>Талијум</td><td>Thallium</td><td>204,38</td></tr><tr><td>82</td><td>Pb</td><td>Olovo</td><td>Olovo</td><td>Olovo</td><td>Олово</td><td>Lead</td><td>207,2</td></tr><tr><td>83</td><td>Bi</td><td>Bizmut</td><td>Bizmut</td><td>Bizmut</td><td>Бизмут</td><td>Bismuth</td><td>208,98</td></tr><tr><td>84</td><td>Po</td><td>Polonij</td><td>Polonij</td><td>Polonijum</td><td>Полонијум</td><td>Polonium</td><td>[209]</td></tr><tr><td>85</td><td>At</td><td>Astat</td><td>Astat</td><td>Astat</td><td>Астат</td><td>Astatine</td><td>[210]</td></tr><tr><td>86</td><td>Rn</td><td>Radon</td><td>Radon</td><td>Radon</td><td>Радон</td><td>Radon</td><td>[222]</td></tr><tr><td>87</td><td>Fr</td><td>Francij</td><td>Francij</td><td>Francijum</td><td>Францијум</td><td>Francium</td><td>[223]</td></tr><tr><td>88</td><td>Ra</td><td>Radij</td><td>Radij</td><td>Radijum</td><td>Радијум</td><td>Radium</td><td>[226]</td></tr><tr><td>89</td><td>Ac</td><td>Aktinij</td><td>Aktinij</td><td>Aktinijum</td><td>Актинијум</td><td>Actinium</td><td>[227]</td></tr><tr><td>90</td><td>Th</td><td>Torij</td><td>Torij</td><td>Torijum</td><td>Торијум</td><td>Thorium</td><td>232,04</td></tr><tr><td>91</td><td>Pa</td><td>Protaktinij</td><td>Protaktinij</td><td>Protaktinijum</td><td>Протактинијум</td><td>Protactinium</td><td>231,04</td></tr><tr><td>92</td><td>U</td><td>Uran</td><td>Uranij</td><td>Uran</td><td>Уран</td><td>Uranium</td><td>238,03</td></tr><tr><td>93</td><td>Np</td><td>Neptunij</td><td>Neptunij</td><td>Neptunijum</td><td>Нептунијум</td><td>Neptunium</td><td>[237]</td></tr><tr><td>94</td><td>Pu</td><td>Plutonij</td><td>Plutonij</td><td>Plutonijum</td><td>Плутонијум</td><td>Plutonium</td><td>[244]</td></tr><tr><td>95</td><td>Am</td><td>Americij</td><td>Americij</td><td>Americijum</td><td>Америцијум</td><td>Americium</td><td>[243]</td></tr><tr><td>96</td><td>Cm</td><td>Kirij</td><td>Kirij</td><td>Kirijum</td><td>Киријум</td><td>Curium</td><td>[247]</td></tr><tr><td>97</td><td>Bk</td><td>Berkelij</td><td>Berkelij</td><td>Berkelijum</td><td>Беркелијум</td><td>Berkelium</td><td>[247]</td></tr><tr><td>98</td><td>Cf</td><td>Kalifornij</td><td>Kalifornij</td><td>Kalifornijum</td><td>Калифорнијум</td><td>Californium</td><td>[251]</td></tr><tr><td>99</td><td>Es</td><td>Ajnštajnij</td><td>Ajnštajnij</td><td>Ajnštajnijum</td><td>Ајнштајнијум</td><td>Einsteinium</td><td>[252]</td></tr><tr><td>100</td><td>Fm</td><td>Fermij</td><td>Fermij</td><td>Fermijum</td><td>Фермијум</td><td>Fermium</td><td>[257]</td></tr><tr><td>101</td><td>Md</td><td>Mendelevij</td><td>Mendelevij</td><td>Mendeljevijum</td><td>Мендељевијум</td><td>Mendelevium</td><td>[258]</td></tr><tr><td>102</td><td>No</td><td>Nobelij</td><td>Nobelij</td><td>Nobelijum</td><td>Нобелијум</td><td>Nobelium</td><td>[259]</td></tr><tr><td>103</td><td>Lr</td><td>Lorensij</td><td>Lorensij</td><td>Lorencijum</td><td>Лоренцијум</td><td>Lawrencium</td><td>[266]</td></tr><tr><td>104</td><td>Rf</td><td>Raderfordij</td><td>Raderfordij</td><td>Raderfordijum</td><td>Радерфордијум</td><td>Rutherfordium</td><td>[267]</td></tr><tr><td>105</td><td>Db</td><td>Dubnij</td><td>Dubnij</td><td>Dubnijum</td><td>Дубнијум</td><td>Dubnium</td><td>[268]</td></tr><tr><td>106</td><td>Sg</td><td>Siborgij</td><td>Siborgij</td><td>Siborgijum</td><td>Сиборгијум</td><td>Seaborgium</td><td>[269]</td></tr><tr><td>107</td><td>Bh</td><td>Borij</td><td>Borij</td><td>Borijum</td><td>Боријум</td><td>Bohrium</td><td>[270]</td></tr><tr><td>108</td><td>Hs</td><td>Hasij</td><td>Hasij</td><td>Hasijum</td><td>Хасијум</td><td>Hassium</td><td>[269]</td></tr><tr><td>109</td><td>Mt</td><td>Majtnerij</td><td>Majtnerij</td><td>Majtnerijum</td><td>Мајтнеријум</td><td>Meitnerium</td><td>[278]</td></tr><tr><td>110</td><td>Ds</td><td>Darmštatij</td><td>Darmštatij</td><td>Darmštatijum</td><td>Дармштатијум</td><td>Darmstadtium</td><td>[281]</td></tr><tr><td>111</td><td>Rg</td><td>Rendgenij</td><td>Rendgenij</td><td>Rendgenijum</td><td>Рендгенијум</td><td>Roentgenium</td><td>[282]</td></tr><tr><td>112</td><td>Cn</td><td>Kopernicij</td><td>Kopernicij</td><td>Kopernicijum</td><td>Коперницијум</td><td>Copernicium</td><td>[285]</td></tr><tr><td>113</td><td>Nh</td><td>Nihonij</td><td>Nihonij</td><td>Nihonijum</td><td>Нихонијум</td><td>Nihonium</td><td>[286]</td></tr><tr><td>114</td><td>Fl</td><td>Flerovij</td><td>Flerovij</td><td>Flerovijum</td><td>Флеровијум</td><td>Flerovium</td><td>[289]</td></tr><tr><td>115</td><td>Mc</td><td>Moskovij</td><td>Moskovij</td><td>Moskovijum</td><td>Московијум</td><td>Moscovium</td><td>[290]</td></tr><tr><td>116</td><td>Lv</td><td>Livermorij</td><td>Livermorij</td><td>Livermorijum</td><td>Ливерморијум</td><td>Livermorium</td><td>[293]</td></tr><tr><td>117</td><td>Ts</td><td>Tenes</td><td>Tenes</td><td>Tenesin</td><td>Тенесин</td><td>Tennessine</td><td>[294]</td></tr><tr><td>118</td><td>Og</td><td>Oganeson</td><td>Oganeson</td><td>Oganeson</td><td>Оганесон</td><td>Oganesson</td><td>[294]</td></tr></tbody>
+    </table></div>
+  </details>
+</section>
+<footer>Besplatno i otvorenog koda · <a href="https://github.com/malibeg/periodni-sistem">Izvorni kod na GitHubu</a> · MIT licenca</footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+
+<script>
+/* ---------- PODACI ----------
+   simbol | rel. atomska masa (IUPAC/CIAAW, zaokruženo; [ ] = maseni broj najstabilnijeg izotopa)
+   | elektronegativnost (Pauling) | vrsta | oksidacioni brojevi                                  */
+const RAW = `H 1.008 2.20 n +1,-1
+He 4.0026 - g 0
+Li 6.94 0.98 a +1
+Be 9.0122 1.57 e +2
+B 10.81 2.04 m +3
+C 12.011 2.55 n -4,+2,+4
+N 14.007 3.04 n -3,+2,+3,+4,+5
+O 15.999 3.44 n -2,-1
+F 18.998 3.98 h -1
+Ne 20.180 - g 0
+Na 22.990 0.93 a +1
+Mg 24.305 1.31 e +2
+Al 26.982 1.61 p +3
+Si 28.085 1.90 m -4,+4
+P 30.974 2.19 n -3,+3,+5
+S 32.06 2.58 n -2,+4,+6
+Cl 35.45 3.16 h -1,+1,+3,+5,+7
+Ar 39.95 - g 0
+K 39.098 0.82 a +1
+Ca 40.078 1.00 e +2
+Sc 44.956 1.36 t +3
+Ti 47.867 1.54 t +2,+3,+4
+V 50.942 1.63 t +2,+3,+4,+5
+Cr 51.996 1.66 t +2,+3,+6
+Mn 54.938 1.55 t +2,+3,+4,+6,+7
+Fe 55.845 1.83 t +2,+3
+Co 58.933 1.88 t +2,+3
+Ni 58.693 1.91 t +2,+3
+Cu 63.546 1.90 t +1,+2
+Zn 65.38 1.65 t +2
+Ga 69.723 1.81 p +3
+Ge 72.630 2.01 m +2,+4
+As 74.922 2.18 m -3,+3,+5
+Se 78.971 2.55 n -2,+4,+6
+Br 79.904 2.96 h -1,+1,+3,+5
+Kr 83.798 3.00 g 0,+2
+Rb 85.468 0.82 a +1
+Sr 87.62 0.95 e +2
+Y 88.906 1.22 t +3
+Zr 91.224 1.33 t +4
+Nb 92.906 1.6 t +3,+5
+Mo 95.95 2.16 t +4,+6
+Tc [98] 1.9 t +4,+7
+Ru 101.07 2.2 t +3,+4,+8
+Rh 102.91 2.28 t +3
+Pd 106.42 2.20 t +2,+4
+Ag 107.87 1.93 t +1
+Cd 112.41 1.69 t +2
+In 114.82 1.78 p +3
+Sn 118.71 1.96 p +2,+4
+Sb 121.76 2.05 m -3,+3,+5
+Te 127.60 2.1 m -2,+4,+6
+I 126.90 2.66 h -1,+1,+5,+7
+Xe 131.29 2.6 g 0,+2,+4,+6
+Cs 132.91 0.79 a +1
+Ba 137.33 0.89 e +2
+La 138.91 1.10 l +3
+Ce 140.12 1.12 l +3,+4
+Pr 140.91 1.13 l +3
+Nd 144.24 1.14 l +3
+Pm [145] 1.13 l +3
+Sm 150.36 1.17 l +2,+3
+Eu 151.96 1.2 l +2,+3
+Gd 157.25 1.20 l +3
+Tb 158.93 1.1 l +3,+4
+Dy 162.50 1.22 l +3
+Ho 164.93 1.23 l +3
+Er 167.26 1.24 l +3
+Tm 168.93 1.25 l +3
+Yb 173.05 1.1 l +2,+3
+Lu 174.97 1.27 l +3
+Hf 178.49 1.3 t +4
+Ta 180.95 1.5 t +5
+W 183.84 2.36 t +4,+6
+Re 186.21 1.9 t +4,+7
+Os 190.23 2.2 t +4,+8
+Ir 192.22 2.20 t +3,+4
+Pt 195.08 2.28 t +2,+4
+Au 196.97 2.54 t +1,+3
+Hg 200.59 2.00 t +1,+2
+Tl 204.38 1.62 p +1,+3
+Pb 207.2 1.87 p +2,+4
+Bi 208.98 2.02 p +3,+5
+Po [209] 2.0 p +2,+4
+At [210] 2.2 h -1,+1
+Rn [222] 2.2 g 0,+2
+Fr [223] 0.79 a +1
+Ra [226] 0.9 e +2
+Ac [227] 1.1 c +3
+Th 232.04 1.3 c +4
+Pa 231.04 1.5 c +5
+U 238.03 1.38 c +3,+4,+5,+6
+Np [237] 1.36 c +5
+Pu [244] 1.28 c +4
+Am [243] 1.13 c +3
+Cm [247] 1.28 c +3
+Bk [247] 1.3 c +3
+Cf [251] 1.3 c +3
+Es [252] 1.3 c +3
+Fm [257] 1.3 c +3
+Md [258] 1.3 c +3
+No [259] 1.3 c +2
+Lr [266] 1.3 c +3
+Rf [267] - t +4
+Db [268] - t -
+Sg [269] - t -
+Bh [270] - t -
+Hs [269] - t -
+Mt [278] - t -
+Ds [281] - t -
+Rg [282] - t -
+Cn [285] - t -
+Nh [286] - p -
+Fl [289] - p -
+Mc [290] - p -
+Lv [293] - p -
+Ts [294] - h -
+Og [294] - g -`;
+
+const NAMES = {
+hr:`Vodik,Helij,Litij,Berilij,Bor,Ugljik,Dušik,Kisik,Fluor,Neon,Natrij,Magnezij,Aluminij,Silicij,Fosfor,Sumpor,Klor,Argon,Kalij,Kalcij,Skandij,Titanij,Vanadij,Krom,Mangan,Željezo,Kobalt,Nikal,Bakar,Cink,Galij,Germanij,Arsen,Selenij,Brom,Kripton,Rubidij,Stroncij,Itrij,Cirkonij,Niobij,Molibden,Tehnecij,Rutenij,Rodij,Paladij,Srebro,Kadmij,Indij,Kositar,Antimon,Telurij,Jod,Ksenon,Cezij,Barij,Lantan,Cerij,Prazeodimij,Neodimij,Prometij,Samarij,Europij,Gadolinij,Terbij,Disprozij,Holmij,Erbij,Tulij,Iterbij,Lutecij,Hafnij,Tantal,Volfram,Renij,Osmij,Iridij,Platina,Zlato,Živa,Talij,Olovo,Bizmut,Polonij,Astat,Radon,Francij,Radij,Aktinij,Torij,Protaktinij,Uranij,Neptunij,Plutonij,Americij,Kirij,Berkelij,Kalifornij,Ajnštajnij,Fermij,Mendelevij,Nobelij,Lorensij,Raderfordij,Dubnij,Siborgij,Borij,Hasij,Majtnerij,Darmštatij,Rendgenij,Kopernicij,Nihonij,Flerovij,Moskovij,Livermorij,Tenes,Oganeson`,
+sr:`Vodonik,Helijum,Litijum,Berilijum,Bor,Ugljenik,Azot,Kiseonik,Fluor,Neon,Natrijum,Magnezijum,Aluminijum,Silicijum,Fosfor,Sumpor,Hlor,Argon,Kalijum,Kalcijum,Skandijum,Titan,Vanadijum,Hrom,Mangan,Gvožđe,Kobalt,Nikl,Bakar,Cink,Galijum,Germanijum,Arsen,Selen,Brom,Kripton,Rubidijum,Stroncijum,Itrijum,Cirkonijum,Niobijum,Molibden,Tehnecijum,Rutenijum,Rodijum,Paladijum,Srebro,Kadmijum,Indijum,Kalaj,Antimon,Telur,Jod,Ksenon,Cezijum,Barijum,Lantan,Cerijum,Prazeodijum,Neodijum,Prometijum,Samarijum,Europijum,Gadolinijum,Terbijum,Disprozijum,Holmijum,Erbijum,Tulijum,Iterbijum,Lutecijum,Hafnijum,Tantal,Volfram,Renijum,Osmijum,Iridijum,Platina,Zlato,Živa,Talijum,Olovo,Bizmut,Polonijum,Astat,Radon,Francijum,Radijum,Aktinijum,Torijum,Protaktinijum,Uran,Neptunijum,Plutonijum,Americijum,Kirijum,Berkelijum,Kalifornijum,Ajnštajnijum,Fermijum,Mendeljevijum,Nobelijum,Lorencijum,Raderfordijum,Dubnijum,Siborgijum,Borijum,Hasijum,Majtnerijum,Darmštatijum,Rendgenijum,Kopernicijum,Nihonijum,Flerovijum,Moskovijum,Livermorijum,Tenesin,Oganeson`,
+en:`Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminium,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Caesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon,Francium,Radium,Actinium,Thorium,Protactinium,Uranium,Neptunium,Plutonium,Americium,Curium,Berkelium,Californium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson`
+};
+for (const k in NAMES) NAMES[k] = NAMES[k].split(',');
+/* Bosanski: kao hrvatski, uz bosanske oblike */
+NAMES.bs = NAMES.hr.slice();
+Object.entries({17:'Hlor',22:'Titan',24:'Hrom',34:'Selen',50:'Kalaj',52:'Telur',92:'Uran'})
+  .forEach(([z,n]) => NAMES.bs[z-1] = n);
+
+/* ---------- ĆIRILICA ---------- */
+function cyr(s){
+  return s.split(/(⟦[^⟧]*⟧)/).map(part => {
+    if (part.startsWith('⟦')) return part.slice(1,-1);
+    for (const [a,b] of [['LJ','Љ'],['Lj','Љ'],['lj','љ'],['NJ','Њ'],['Nj','Њ'],['nj','њ'],['DŽ','Џ'],['Dž','Џ'],['dž','џ']])
+      part = part.split(a).join(b);
+    const m={A:'А',B:'Б',V:'В',G:'Г',D:'Д',Đ:'Ђ',E:'Е',Ž:'Ж',Z:'З',I:'И',J:'Ј',K:'К',L:'Л',M:'М',N:'Н',O:'О',P:'П',R:'Р',S:'С',T:'Т',Ć:'Ћ',U:'У',F:'Ф',H:'Х',C:'Ц',Č:'Ч',Š:'Ш'};
+    return part.replace(/[A-Za-zĐđŽžĆćČčŠš]/g, ch => m[ch] || (m[ch.toUpperCase()] ? m[ch.toUpperCase()].toLowerCase() : ch));
+  }).join('');
+}
+NAMES.sc = NAMES.sr.map(cyr);
+
+/* ---------- TEKSTOVI ---------- */
+const T = {
+bs:{title:'Periodni sistem elemenata',print:'Štampaj',
+  hint:'Klikni na element za detalje · klikni na vrstu u legendi da je istakneš',
+  cats:{a:'Alkalni metali',e:'Zemnoalkalni metali',t:'Prelazni metali',p:'Ostali metali',m:'Metaloidi (polumetali)',n:'Nemetali',h:'Halogeni elementi',g:'Plemeniti gasovi',l:'Lantanoidi',c:'Aktinoidi'},
+  key:['atomski (redni) broj','elektronegativnost','simbol','naziv','relativna atomska masa'],
+  stTitle:'Agregatno stanje (25 °C)',st:{s:'čvrsto',l:'tečno',g:'gasovito',x:'sintetički element',u:'nepoznato'},
+  catTitle:'Vrsta elementa',
+  rows:{ar:'Relativna atomska masa',en:'Elektronegativnost',cf:'Elektronska konfiguracija',sh:'Elektroni po ljuskama',ox:'Oksidacioni brojevi',gr:'Grupa',pe:'Perioda',bl:'Blok',ca:'Vrsta',st:'Agregatno stanje (25 °C)',nm:'Nazivi'},
+  pred:'* predviđeno (element nije dovoljno istražen)',lan:'Lantanoidi',act:'Aktinoidi',
+  note:'Relativne atomske mase prema ⟦IUPAC/CIAAW⟧ (zaokružene). Vrijednosti u [ ] su maseni brojevi najstabilnijeg izotopa. Osobine elemenata 104–118 su uglavnom predviđene.'},
+hr:{title:'Periodni sustav elemenata',print:'Ispiši',
+  hint:'Klikni na element za pojedinosti · klikni na vrstu u legendi da je istakneš',
+  cats:{a:'Alkalijski metali',e:'Zemnoalkalijski metali',t:'Prijelazni metali',p:'Ostali metali',m:'Polumetali',n:'Nemetali',h:'Halogeni elementi',g:'Plemeniti plinovi',l:'Lantanoidi',c:'Aktinoidi'},
+  key:['atomski (redni) broj','elektronegativnost','simbol','naziv','relativna atomska masa'],
+  stTitle:'Agregacijsko stanje (25 °C)',st:{s:'čvrsto',l:'tekuće',g:'plinovito',x:'sintetski element',u:'nepoznato'},
+  catTitle:'Vrsta elementa',
+  rows:{ar:'Relativna atomska masa',en:'Elektronegativnost',cf:'Elektronska konfiguracija',sh:'Elektroni po ljuskama',ox:'Oksidacijski brojevi',gr:'Skupina',pe:'Perioda',bl:'Blok',ca:'Vrsta',st:'Agregacijsko stanje (25 °C)',nm:'Nazivi'},
+  pred:'* predviđeno (element nije dovoljno istražen)',lan:'Lantanoidi',act:'Aktinoidi',
+  note:'Relativne atomske mase prema IUPAC/CIAAW (zaokružene). Vrijednosti u [ ] maseni su brojevi najstabilnijeg izotopa. Svojstva elemenata 104–118 uglavnom su predviđena.'},
+sr:{title:'Periodni sistem elemenata',print:'Štampaj',
+  hint:'Klikni na element za detalje · klikni na vrstu u legendi da je istakneš',
+  cats:{a:'Alkalni metali',e:'Zemnoalkalni metali',t:'Prelazni metali',p:'Ostali metali',m:'Metaloidi',n:'Nemetali',h:'Halogeni elementi',g:'Plemeniti gasovi',l:'Lantanoidi',c:'Aktinoidi'},
+  key:['atomski (redni) broj','elektronegativnost','simbol','naziv','relativna atomska masa'],
+  stTitle:'Agregatno stanje (25 ⟦°C⟧)',st:{s:'čvrsto',l:'tečno',g:'gasovito',x:'veštački element',u:'nepoznato'},
+  catTitle:'Vrsta elementa',
+  rows:{ar:'Relativna atomska masa',en:'Elektronegativnost',cf:'Elektronska konfiguracija',sh:'Elektroni po nivoima',ox:'Oksidacioni brojevi',gr:'Grupa',pe:'Perioda',bl:'Blok',ca:'Vrsta',st:'Agregatno stanje (25 ⟦°C⟧)',nm:'Nazivi'},
+  pred:'* predviđeno (element nije dovoljno ispitan)',lan:'Lantanoidi',act:'Aktinoidi',
+  note:'Relativne atomske mase prema ⟦IUPAC/CIAAW⟧ (zaokružene). Vrednosti u [ ] su maseni brojevi najstabilnijeg izotopa. Osobine elemenata 104–118 su uglavnom predviđene.'},
+en:{title:'Periodic Table of the Elements',print:'Print',
+  hint:'Tap an element for details · tap a category in the legend to highlight it',
+  cats:{a:'Alkali metals',e:'Alkaline earth metals',t:'Transition metals',p:'Post-transition metals',m:'Metalloids',n:'Nonmetals',h:'Halogens',g:'Noble gases',l:'Lanthanoids',c:'Actinoids'},
+  key:['atomic number','electronegativity','symbol','name','relative atomic mass'],
+  stTitle:'State at 25 °C',st:{s:'solid',l:'liquid',g:'gas',x:'synthetic element',u:'unknown'},
+  catTitle:'Category',
+  rows:{ar:'Relative atomic mass',en:'Electronegativity',cf:'Electron configuration',sh:'Electrons per shell',ox:'Oxidation states',gr:'Group',pe:'Period',bl:'Block',ca:'Category',st:'State at 25 °C',nm:'Names'},
+  pred:'* predicted (element not well characterised)',lan:'Lanthanoids',act:'Actinoids',
+  note:'Relative atomic masses from IUPAC/CIAAW (rounded). Values in [ ] are mass numbers of the most stable isotope. Properties of elements 104–118 are largely predicted.'}
+};
+function tr(o){ // prevodi cijelo stablo stringova u ćirilicu
+  if (typeof o === 'string') return cyr(o);
+  if (Array.isArray(o)) return o.map(tr);
+  const r = {}; for (const k in o) r[k] = tr(o[k]); return r;
+}
+T.sc = tr(T.sr);
+const strip = o => typeof o==='string' ? o.replace(/[⟦⟧]/g,'') : Array.isArray(o) ? o.map(strip) : Object.fromEntries(Object.entries(o).map(([k,v])=>[k,strip(v)]));
+for (const k of ['bs','hr','sr','en']) T[k] = strip(T[k]);
+
+const LANGS = [['bs','BS'],['hr','HR'],['sr','SR'],['sc','Ћир'],['en','EN']];
+const HTML_LANG = {bs:'bs',hr:'hr',sr:'sr-Latn',sc:'sr-Cyrl',en:'en'};
+const OLD = ['IA','IIA','IIIB','IVB','VB','VIB','VIIB','VIIIB','VIIIB','VIIIB','IB','IIB','IIIA','IVA','VA','VIA','VIIA','VIIIA'];
+
+/* ---------- ELEMENTI ---------- */
+const GAS = new Set([1,2,7,8,9,10,17,18,36,54,86]), LIQ = new Set([35,80]);
+const isSyn = z => z===43 || z===61 || z>=93;
+const EL = RAW.trim().split('\n').map((line,i) => {
+  const [s,m,en,c,ox] = line.trim().split(/\s+/);
+  const z = i+1;
+  return {z,s,m,en:en==='-'?null:en,c,ox:ox==='-'?null:ox.split(','),
+    state: z>=104 ? 'u' : GAS.has(z) ? 'g' : LIQ.has(z) ? 'l' : 's', syn:isSyn(z), ...place(z)};
+});
+
+function place(z){
+  const p = z<=2?1 : z<=10?2 : z<=18?3 : z<=36?4 : z<=54?5 : z<=86?6 : 7;
+  const start = [0,1,3,11,19,37,55,87][p];
+  let g = null, f = null;
+  if (p===1) g = z===1 ? 1 : 18;
+  else if (p<=3){ const k=z-start; g = k<2 ? k+1 : k+11; }
+  else if (p<=5) g = z-start+1;
+  else {
+    const k = z-start;
+    if (k<2) g = k+1;
+    else if ((p===6 && z<=71) || (p===7 && z<=103)) f = p===6 ? 'l' : 'c';
+    else g = p===6 ? z-68 : z-100;
+  }
+  return {p,g,f};
+}
+
+/* ---------- ELEKTRONSKA KONFIGURACIJA ---------- */
+const ORDER = ['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];
+const CAP = {s:2,p:6,d:10,f:14};
+const NOBLE = {2:'He',10:'Ne',18:'Ar',36:'Kr',54:'Xe',86:'Rn'};
+const NOBLE_Z = {He:2,Ne:10,Ar:18,Kr:36,Xe:54,Rn:86};
+const OVR = {24:'Ar 3d5 4s1',29:'Ar 3d10 4s1',41:'Kr 4d4 5s1',42:'Kr 4d5 5s1',44:'Kr 4d7 5s1',45:'Kr 4d8 5s1',
+  46:'Kr 4d10 5s0',47:'Kr 4d10 5s1',57:'Xe 5d1 6s2',58:'Xe 4f1 5d1 6s2',64:'Xe 4f7 5d1 6s2',78:'Xe 4f14 5d9 6s1',
+  79:'Xe 4f14 5d10 6s1',89:'Rn 6d1 7s2',90:'Rn 6d2 7s2',91:'Rn 5f2 6d1 7s2',92:'Rn 5f3 6d1 7s2',93:'Rn 5f4 6d1 7s2',
+  96:'Rn 5f7 6d1 7s2',103:'Rn 5f14 7s2 7p1'};
+function aufbau(z){ const o={}; let r=z; for (const sh of ORDER){ if(r<=0) break; const n=Math.min(CAP[sh[1]],r); o[sh]=n; r-=n; } return o; }
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = n => String(n).split('').map(d=>SUP[d]).join('');
+function config(z){
+  let o;
+  if (OVR[z]){ const [core,...parts]=OVR[z].split(' '); o=aufbau(NOBLE_Z[core]); parts.forEach(p=>o[p.slice(0,2)]=+p.slice(2)); }
+  else o = aufbau(z);
+  const coreZ = Object.keys(NOBLE).map(Number).filter(n=>n<z).pop();
+  const coreO = coreZ ? aufbau(coreZ) : {};
+  const keys = Object.keys(o).filter(k=>o[k]>0)
+    .sort((a,b)=>(a[0]-b[0]) || ('spdf'.indexOf(a[1])-'spdf'.indexOf(b[1])));
+  const outer = keys.filter(k => !(coreO[k] && coreO[k]===o[k]));
+  const str = (coreZ ? '['+NOBLE[coreZ]+'] ' : '') + outer.map(k=>k+sup(o[k])).join(' ');
+  const shells = [];
+  keys.forEach(k => { const n=+k[0]; shells[n-1]=(shells[n-1]||0)+o[k]; });
+  return {str, shells};
+}
+
+/* ---------- PRIKAZ ---------- */
+let lang = 'bs', hi = null;
+try { const s = localStorage.getItem('pse-lang'); if (s && T[s]) lang = s; } catch(e){}
+
+const fmt = v => v==null ? '—' : (lang==='en' || v.startsWith('[')) ? v : v.replace('.',',');
+const nmCls = n => n.length>12 ? 'xs' : n.length>10 ? 's' : '';
+const symCls = e => e.syn ? 'syn' : e.state==='g' ? 'gas' : e.state==='l' ? 'liq' : '';
+const cellInner = (e,n) =>
+  `<span class="top"><span class="z">${e.z}</span></span>`+
+  `<span class="sym ${symCls(e)}">${e.s}</span><span class="nm ${nmCls(n)}">${n}</span><span class="ms">${fmt(e.m)}</span>`;
+
+function render(){
+  const t = T[lang], N = NAMES[lang];
+  document.documentElement.lang = HTML_LANG[lang];
+  document.title = lang==='bs' ? "Periodni sistem elemenata – interaktivni, besplatan PDF za štampu" : t.title;
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('hint').textContent = t.hint;
+  document.getElementById('dlTxt').textContent = DLT[lang][0];
+  document.getElementById('note').textContent = t.note;
+  document.getElementById('langs').innerHTML = LANGS.map(([k,l]) =>
+    `<button class="${k===lang?'on':''}" data-l="${k}">${l}</button>`).join('');
+
+  let h = '';
+  for (let g=1; g<=18; g++)
+    h += `<div class="gl" style="grid-column:${g+1};grid-row:1"><b>${g}</b><small>${OLD[g-1]}</small></div>`;
+  for (let p=1; p<=7; p++)
+    h += `<div class="pl" style="grid-column:1;grid-row:${p+1}">${p}</div>`;
+  for (const e of EL){
+    const row = e.f==='l' ? 10 : e.f==='c' ? 11 : e.p+1;
+    const col = e.f==='l' ? e.z-54+1 : e.f==='c' ? e.z-86+1 : e.g+1;
+    const on = hi && e.c===hi ? ' on' : '';
+    h += `<div class="el k-${e.c}${on}" tabindex="0" role="button" data-z="${e.z}" style="grid-column:${col};grid-row:${row}" title="${N[e.z-1]}">${cellInner(e,N[e.z-1])}</div>`;
+  }
+  h += `<div class="ph k-l${hi==='l'?' on':''}" data-cat="l" style="grid-column:4;grid-row:7">57–71<small>La–Lu</small></div>`;
+  h += `<div class="ph k-c${hi==='c'?' on':''}" data-cat="c" style="grid-column:4;grid-row:8">89–103<small>Ac–Lr</small></div>`;
+  h += `<div class="fl" style="grid-row:10">${t.lan}</div><div class="fl" style="grid-row:11">${t.act}</div>`;
+
+  const C = EL[5];
+  h += `<div class="lg">
+    <div class="key k-n">${cellInner(C,N[5]).replace(/ class="nm [^"]*"/,' class="nm"')}</div>
+    <div class="kc"><span>↖ ${t.key[0]}</span><span>← ${t.key[2]}</span><span>← ${t.key[3]}</span><span>← ${t.key[4]}</span></div>
+    <div class="cats-w"><h4>${t.catTitle}</h4><div class="cats">${
+      Object.entries(t.cats).map(([k,v])=>`<button data-cat="${k}" class="${hi===k?'on':''}"><i class="k-${k}"></i>${v}</button>`).join('')
+    }</div></div>
+    <div class="sts"><h4>${t.stTitle}</h4>
+      <div><b style="color:#1c1c1e">C</b>${t.st.s}</div>
+      <div><b style="color:#1f57c8">Br</b>${t.st.l}</div>
+      <div><b style="color:#c8261f">O</b>${t.st.g}</div>
+      <div><b style="color:transparent;-webkit-text-stroke:1px #3a3a3e">Tc</b>${t.st.x}</div>
+    </div></div>`;
+  const pt = document.getElementById('pt');
+  pt.innerHTML = h;
+  pt.classList.toggle('dim', !!hi);
+}
+
+function openEl(z){
+  const e = EL[z-1], t = T[lang], r = t.rows, cf = config(z), pred = z>=104;
+  const nm = NAMES[lang][z-1];
+  const grp = e.g ? `${e.g} (${OLD[e.g-1]})` : '—';
+  const block = e.f ? 'f' : (e.g<=2 || z===2) ? 's' : e.g>=13 ? 'p' : 'd';
+  const state = e.state==='u' ? t.st.u : t.st[e.state] + (e.syn ? ' · '+t.st.x : '');
+  const shellStr = cf.shells.map((n,i)=>`${'KLMNOPQ'[i]}${sup(n)}`).join(' ') + '  (' + cf.shells.join(', ') + ')';
+  const others = LANGS.filter(([k])=>k!=='sc').map(([k,l])=>`<b>${l}:</b> ${NAMES[k][z-1]}`).join(' · ');
+  document.getElementById('card').innerHTML = `
+    <div class="hd k-${e.c}">
+      <div class="bigsym"><small>${z}</small><span class="sym ${symCls(e)}">${e.s}</span></div>
+      <div><h2>${nm}</h2><div class="sub">${t.cats[e.c]}${pred?' *':''}</div></div>
+      <button class="x" aria-label="×" onclick="closeEl()">×</button>
+    </div>
+    <table>
+      <tr><th>${r.ar}</th><td>${fmt(e.m)}</td></tr>
+      <tr><th>${r.cf}</th><td>${cf.str}${pred?' *':''}</td></tr>
+      <tr><th>${r.sh}</th><td>${shellStr}${pred?' *':''}</td></tr>
+      <tr><th>${r.ox}</th><td>${e.ox ? e.ox.map(x=>x.replace('-','−')).join(', ') : '—'}</td></tr>
+      <tr><th>${r.gr}</th><td>${grp}</td></tr>
+      <tr><th>${r.pe}</th><td>${e.p}</td></tr>
+      <tr><th>${r.bl}</th><td>${block}</td></tr>
+      <tr><th>${r.st}</th><td>${state}</td></tr>
+      <tr class="names"><th>${r.nm}</th><td>${others}</td></tr>
+    </table>
+    ${pred?`<div class="pn">${t.pred}</div>`:''}`;
+  document.getElementById('ov').classList.add('show');
+}
+function closeEl(){ document.getElementById('ov').classList.remove('show'); }
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-l]');
+  if (b){ lang = b.dataset.l; try{ localStorage.setItem('pse-lang',lang); }catch(e){} render(); return; }
+  const c = ev.target.closest('[data-cat]');
+  if (c){ hi = hi===c.dataset.cat ? null : c.dataset.cat; render(); return; }
+  const el = ev.target.closest('.el[data-z]');
+  if (el){ openEl(+el.dataset.z); return; }
+  if (ev.target.id==='ov') closeEl();
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key==='Escape') closeEl();
+  if (ev.key==='Enter' && ev.target.matches && ev.target.matches('.el[data-z]')) openEl(+ev.target.dataset.z);
+});
+/* ---------- PREUZIMANJE PDF (A4) ---------- */
+const DLT = {
+  bs:['Preuzmi PDF','Pripremam PDF…','Preuzimanje ovdje ne radi – otvori stranicu u pregledniku.','Preuzimanje nije uspjelo. Pokušaj ponovo.'],
+  hr:['Preuzmi PDF','Pripremam PDF…','Preuzimanje ovdje ne radi – otvori stranicu u pregledniku.','Preuzimanje nije uspjelo. Pokušaj ponovno.'],
+  sr:['Preuzmi PDF','Pripremam PDF…','Preuzimanje ovde ne radi – otvori stranicu u pregledaču.','Preuzimanje nije uspelo. Pokušaj ponovo.'],
+  en:['Download PDF','Preparing PDF…','Downloads don’t work here – open the page in a browser.','Download failed. Please try again.']
+};
+DLT.sc = DLT.sr.map(s => cyr(s).split('ПДФ').join('PDF'));
+
+function drawSheet(){
+  const t = T[lang], N = NAMES[lang], S = 2.5, W = 1310, H = 926;
+  const cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S;
+  const x = cv.getContext('2d'); x.scale(S,S);
+  x.fillStyle = '#fff'; x.fillRect(0,0,W,H);
+  const cs = getComputedStyle(document.documentElement), col = k => cs.getPropertyValue('--k-'+k).trim();
+  const FF = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif', INK = '#1c1c1e', MUT = '#606066';
+  const font = (w,z) => { x.font = `${w} ${z}px ${FF}`; };
+  const text = (s,X,Y,o={}) => {
+    s = String(s); let z = o.size||10; const w = o.w||'400'; font(w,z);
+    if (o.max) while (x.measureText(s).width > o.max && z > 4){ z -= .25; font(w,z); }
+    x.textAlign = o.align||'center'; x.fillStyle = o.color||INK; x.fillText(s,X,Y);
+  };
+  const rr = (X,Y,w,h,r) => { x.beginPath(); if (x.roundRect) x.roundRect(X,Y,w,h,r); else x.rect(X,Y,w,h); };
+  const C = 66, P = 68, LW = 26, TW = LW + 18*P - 2, CH = 44 + 34 + 7*P + 16 + 2*P + 26;
+  const top = Math.max(18,(H-CH)/2), X0 = (W-TW)/2 + LW;
+  const gx = g => X0 + (g-1)*P, py = p => top + 78 + (p-1)*P, fy = k => py(7) + P + 16 + k*P;
+
+  text(t.title.toUpperCase(), W/2, top+28, {w:'800',size:26});
+  for (let g=1; g<=18; g++){
+    text(g, gx(g)+C/2, top+62, {w:'700',size:13});
+    text(OLD[g-1], gx(g)+C/2, top+74, {size:10,color:MUT});
+  }
+  for (let p=1; p<=7; p++) text(p, X0-LW/2-2, py(p)+C/2+5, {w:'800',size:14,color:MUT});
+
+  const cell = (e,X,Y,sz) => {
+    const k = sz/C, cx = X + sz/2;
+    rr(X,Y,sz,sz,4*k); x.fillStyle = col(e.c); x.fill();
+    x.lineWidth = .8; x.strokeStyle = 'rgba(0,0,0,.28)'; x.stroke();
+    text(e.z, X+4*k, Y+11.5*k, {w:'700',size:10.5*k,align:'left'});
+    font('800',22*k); x.textAlign = 'center';
+    if (e.syn){ x.lineWidth = k; x.strokeStyle = '#3a3a3e'; x.strokeText(e.s,cx,Y+37*k); }
+    else { x.fillStyle = e.state==='g' ? '#c8261f' : e.state==='l' ? '#1f57c8' : INK; x.fillText(e.s,cx,Y+37*k); }
+    text(N[e.z-1], cx, Y+49*k, {size:8.6*k,max:sz-6*k});
+    text(fmt(e.m), cx, Y+61*k, {size:9.5*k,color:'#2a2a2e'});
+  };
+  for (const e of EL){
+    const X = e.f==='l' ? gx(e.z-54) : e.f==='c' ? gx(e.z-86) : gx(e.g);
+    const Y = e.f==='l' ? fy(0) : e.f==='c' ? fy(1) : py(e.p);
+    cell(e,X,Y,C);
+  }
+  [['l',6,'57–71','La–Lu'],['c',7,'89–103','Ac–Lr']].forEach(([c,p,a,b]) => {
+    const X = gx(3), Y = py(p);
+    rr(X+.5,Y+.5,C-1,C-1,4); x.fillStyle = col(c); x.fill();
+    x.setLineDash([3,2]); x.lineWidth = .8; x.strokeStyle = 'rgba(0,0,0,.35)'; x.stroke(); x.setLineDash([]);
+    text(a, X+C/2, Y+30, {w:'700',size:11}); text(b, X+C/2, Y+43, {size:9.5});
+  });
+  text(t.lan, gx(3)-10, fy(0)+C/2+4, {w:'700',size:12,align:'right',color:MUT});
+  text(t.act, gx(3)-10, fy(1)+C/2+4, {w:'700',size:12,align:'right',color:MUT});
+
+  // legenda
+  const LX = gx(3), LY = py(1), LR = LX + 9*P + C;
+  cell(EL[5], LX, LY, 112);
+  [[t.key[0],16,'↖ '],[t.key[2],60,'← '],[t.key[3],84,'← '],[t.key[4],104,'← ']]
+    .forEach(([s,dy,ar]) => text(ar+s, LX+120, LY+dy, {size:10,align:'left',color:MUT,max:128}));
+  const CX = LX + 254;
+  text(t.catTitle, CX, LY+10, {w:'700',size:10.5,align:'left',color:MUT,max:270});
+  Object.entries(t.cats).forEach(([k,v],i) => {
+    const X = CX + (i%2)*140, Y = LY + 20 + Math.floor(i/2)*18;
+    rr(X,Y,12,12,3); x.fillStyle = col(k); x.fill(); x.lineWidth = .6; x.strokeStyle = 'rgba(0,0,0,.3)'; x.stroke();
+    text(v, X+17, Y+10, {size:10.5,align:'left',max:120});
+  });
+  const SX = CX + 290;
+  text(t.stTitle, SX, LY+10, {w:'700',size:10.5,align:'left',color:MUT,max:LR-SX});
+  [['C',INK,t.st.s,0],['Br','#1f57c8',t.st.l,0],['O','#c8261f',t.st.g,0],['Tc','#3a3a3e',t.st.x,1]].forEach(([sy,c,l,o],i) => {
+    const Y = LY + 34 + i*22; font('800',15); x.textAlign = 'center';
+    if (o){ x.lineWidth = 1; x.strokeStyle = c; x.strokeText(sy,SX+11,Y); } else { x.fillStyle = c; x.fillText(sy,SX+11,Y); }
+    text(l, SX+28, Y-1, {size:10.5,align:'left',max:LR-SX-30});
+  });
+  text(t.note, W/2, fy(1)+C+22, {size:10,color:MUT,max:TW});
+  return cv;
+}
+
+function pdfFromJpeg(jpg,w,h){
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = b => { if (typeof b === 'string') b = enc.encode(b); parts.push(b); len += b.length; };
+  const obj = (n,body) => { offs[n] = len; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+  const PW = 842, PH = 595, content = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+  add('%PDF-1.4\n'); add(new Uint8Array([37,226,227,207,211,10]));
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream'); });
+  obj(5, () => add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+  const xref = len;
+  add('xref\n0 6\n0000000000 65535 f \n' + [1,2,3,4,5].map(n => String(offs[n]).padStart(10,'0') + ' 00000 n \n').join(''));
+  add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  const out = new Uint8Array(len); let p = 0; for (const b of parts){ out.set(b,p); p += b.length; }
+  return out;
+}
+
+async function makePdf(){
+  const cv = drawSheet();
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92));
+  const jpg = new Uint8Array(await blob.arrayBuffer());
+  return pdfFromJpeg(jpg, cv.width, cv.height);
+}
+
+let DL = null;
+const dlBtn = document.getElementById('dlBtn'), dlMsg = document.getElementById('dlMsg');
+if (window.claude && typeof window.claude.use === 'function'){
+  window.claude.use('downloads').then(d => { DL = d; dlBtn.hidden = !d; }).catch(() => {});
+} else dlBtn.hidden = false;
+
+dlBtn.addEventListener('click', async () => {
+  const m = DLT[lang]; dlBtn.disabled = true; dlMsg.textContent = m[1];
+  try {
+    const pdf = await makePdf();
+    const name = (lang==='en' ? 'periodic-table' : 'periodni-sistem') + '-' + lang + '.pdf';
+    if (DL) await DL.save({filename:name, data:new Blob([pdf],{type:'application/pdf'})});
+    else {
+      const url = URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    dlMsg.textContent = '';
+  } catch (err) {
+    const c = err && err.code, gone = ['unavailable','not_granted','capability_disabled','capability_removed'].includes(c);
+    dlMsg.textContent = c==='declined' ? '' : (gone || c==='host_unavailable') ? m[2] : m[3];
+    if (gone) dlBtn.hidden = true;
+  } finally { dlBtn.disabled = false; }
+});
+
+render();
+</script>
+</body>
+</html>
