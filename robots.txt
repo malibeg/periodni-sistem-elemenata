@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://malibeg.github.io/periodni-sistem/sitemap.xml
+Sitemap: https://malibeg.github.io/periodni-sistem-elemenata/sitemap.xml

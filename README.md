@@ -2,7 +2,7 @@
 
 **Besplatan, interaktivni periodni sistem elemenata za škole u Bosni i Hercegovini**, s nazivima elemenata na bosanskom, hrvatskom, srpskom (latinica i ćirilica) i engleskom jeziku.
 
-👉 **Otvori:** https://malibeg.github.io/periodni-sistem/
+👉 **Otvori:** https://malibeg.github.io/periodni-sistem-elemenata/
 
 ![Periodni sistem elemenata](og-image.png)
 
@@ -34,7 +34,7 @@ Primjedbe i ispravke su dobrodošle, npr. ako vaš udžbenik koristi drugačiji 
 
 **Free, interactive periodic table of the elements** made for schools in Bosnia and Herzegovina, with element names in Bosnian, Croatian, Serbian (Latin and Cyrillic) and English, element details, and a printable A4 PDF download. Single self-contained HTML file, no dependencies.
 
-**Live:** https://malibeg.github.io/periodni-sistem/
+**Live:** https://malibeg.github.io/periodni-sistem-elemenata/
 
 ## Licenca / License
 
